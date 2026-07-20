@@ -81,15 +81,7 @@
         <h3 style="text-align: center; margin-top: 0;">Verify OTP</h3>
         <p class="instruction">Enter the 6-digit OTP sent to <b>{{ email }}</b>.</p>
 
-        <div id="messages-container">
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %}">
-                        {{ message }}
-                    </div>
-                {% endfor %}
-            {% endif %}
-        </div>
+        {% include "partials/toast_messages.html" %}
 
         <form method="post">
             {% csrf_token %}

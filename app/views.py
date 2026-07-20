@@ -553,3 +553,39 @@ def view_shared_chat(request, share_id):
         'session': session,
         'messages': messages,
     })
+
+@csrf_exempt
+@login_required
+def change_password(request):
+    """Change the current user's password."""
+    from django.contrib.auth import update_session_auth_hash
+    if request.method != 'POST':
+        return JsonResponse({'error': 'POST required'}, status=405)
+        
+    user = request.user
+    if user.email == 'testuser@example.com':
+        return JsonResponse({'error': 'Password change is disabled for the Demo account.'}, status=403)
+        
+    try:
+        data = json.loads(request.body)
+        current_password = data.get('current_password', '')
+        new_password = data.get('new_password', '')
+        confirm_password = data.get('confirm_password', '')
+
+        if not current_password or not new_password or not confirm_password:
+            return JsonResponse({'error': 'All fields are required.'}, status=400)
+
+        if new_password != confirm_password:
+            return JsonResponse({'error': 'New passwords do not match.'}, status=400)
+
+        user = request.user
+        if not user.check_password(current_password):
+            return JsonResponse({'error': 'Current password is incorrect.'}, status=400)
+
+        user.set_password(new_password)
+        user.save()
+        update_session_auth_hash(request, user)  # Important, to update the session with the new password
+        return JsonResponse({'status': 'ok'})
+    except Exception as e:
+        logger.error(f"Password change error: {e}")
+        return JsonResponse({'error': 'An error occurred while changing the password.'}, status=500)

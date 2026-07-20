@@ -296,18 +296,7 @@
             Only email registration is supported in your region. One MedRec account unlocks all MedRec services.
         </div>
 
-        <div id="messages-container">
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %}" data-auto-dismiss="true">
-                        {{ message }}
-                        <button type="button" class="alert-close" aria-label="Close">
-                            <i class="bi bi-x"></i>
-                        </button>
-                    </div>
-                {% endfor %}
-            {% endif %}
-        </div>
+        {% include "partials/toast_messages.html" %}
 
         <form method="post" id="register-form">
             {% csrf_token %}

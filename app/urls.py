@@ -17,6 +17,8 @@ urlpatterns = [
     path("api/sessions/shared-links/", views.list_shared_links, name="list_shared_links"),
     path("api/sessions/<uuid:session_id>/delete/", views.delete_session, name="delete_session"),
     path("api/sessions/delete-all/", views.delete_all_sessions, name="delete_all_sessions"),
+    # Settings API
+    path("api/settings/change-password/", views.change_password, name="change_password"),
     # Public shared chat view
     path("share/<str:share_id>/", views.view_shared_chat, name="view_shared_chat"),
 ]

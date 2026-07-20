@@ -126,8 +126,10 @@
             cursor: pointer;
             transition: background-color 0.2s;
         }
-        .btn-login:hover {
-            background-color: #0e8c6a;
+        @media (hover: hover) {
+            .btn-login:hover {
+                background-color: #0e8c6a;
+            }
         }
         .auth-footer {
             display: flex;
@@ -140,8 +142,10 @@
             color: var(--text-link);
             text-decoration: none;
         }
-        .auth-footer a:hover {
-            text-decoration: underline;
+        @media (hover: hover) {
+            .auth-footer a:hover {
+                text-decoration: underline;
+            }
         }
         .or-divider {
             text-align: center;
@@ -181,8 +185,10 @@
             cursor: pointer;
             transition: background-color 0.2s;
         }
-        .btn-google:hover {
-            background-color: #3a3a3a;
+        @media (hover: hover) {
+            .btn-google:hover {
+                background-color: #3a3a3a;
+            }
         }
         .google-logo {
             width: 18px;
@@ -250,8 +256,7 @@
         @media (max-width: 480px) {
             body {
                 padding: 12px;
-                justify-content: flex-start; /* Allow content to scroll from top */
-                padding-top: 40px; /* Added top padding for mobile */
+                justify-content: center;
             }
             .auth-card {
                 padding: 20px;
@@ -272,8 +277,7 @@
 
         @media (max-height: 700px) {
             body {
-                justify-content: flex-start;
-                padding-top: 20px;
+                justify-content: center;
             }
         }
 
@@ -302,17 +306,11 @@
             Only login via email or Google is supported in your region.
         </div>
 
-        <div id="messages-container">
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %}" data-auto-dismiss="true">
-                        {{ message }}
-                        <button type="button" class="alert-close" aria-label="Close">
-                            <i class="bi bi-x"></i>
-                        </button>
-                    </div>
-                {% endfor %}
-            {% endif %}
+        {% include "partials/toast_messages.html" %}
+
+        <div class="demo-credentials" style="background: rgba(16, 163, 127, 0.1); border: 1px solid rgba(16, 163, 127, 0.3); padding: 12px; border-radius: 8px; margin-bottom: 16px; text-align: center; cursor: pointer; transition: all 0.2s;" onclick="document.querySelector('input[name=email]').value='testuser@example.com'; document.querySelector('input[name=password]').value='test@123'; document.getElementById('login-form').submit();" onmouseover="this.style.background='rgba(16, 163, 127, 0.2)'" onmouseout="this.style.background='rgba(16, 163, 127, 0.1)'">
+            <div style="font-size: 14px; margin-bottom: 4px; color: var(--accent);"><strong><i class="bi bi-lightning-charge-fill"></i> Quick Demo Login</strong></div>
+            <div style="font-size: 12px; color: var(--text-secondary);">Click to auto-login (testuser@example.com)</div>
         </div>
 
         <form method="post" id="login-form">

@@ -81,13 +81,15 @@ def forgot_password(request):
         form = ForgotPasswordForm(request.POST)
         if form.is_valid():
             email = form.cleaned_data['email']
+            
+            if email == 'testuser@example.com':
+                messages.error(request, 'Password reset is disabled for the Demo account.')
+                return redirect('forgot_password')
+                
             try:
                 user = User.objects.get(email=email)
             except User.DoesNotExist:
                 messages.error(request, 'If an account with this email exists, an OTP has been sent.')
-                # We still act like it worked to prevent email enumeration, but we don't actually send.
-                # Actually, in standard apps, sometimes it's okay to show error. The user wants industry practice.
-                # So just redirect to OTP page, but let's store the email in session.
                 request.session['reset_email'] = email
                 return redirect('verify_otp')
             
@@ -172,14 +174,8 @@ def resend_otp(request):
         if not created:
             # Check if 1 minute has passed
             time_since_creation = timezone.now() - otp_obj.created_at
-            # Because we update the created_at implicitly? Wait, auto_now_add doesn't update on save.
-            # We need to manually update created_at or just use timezone.now() vs modified_at.
-            # Actually, `created_at` is `auto_now_add`, so it's not updated on `save()`.
-            # I should update `created_at` when generating a new OTP.
             pass
             
-        # Instead, let's just generate a new OTP and update created_at manually if needed, 
-        # but to bypass schema issues, let's just delete and recreate to reset auto_now_add.
         otp_obj.delete()
         otp = str(random.randint(100000, 999999))
         OTP.objects.create(user=user, otp=otp, expires_at=timezone.now() + timedelta(minutes=5))

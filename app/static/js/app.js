@@ -65,8 +65,8 @@ $(document).ready(function() {
     function showToast(message, type) {
         type = type || 'success';
         const bgColor = type === 'success' ? 'var(--accent)' : type === 'error' ? '#f56c6c' : 'var(--bg-secondary)';
-        const toast = $('<div class="medrec-toast"></div>')
-            .text(message)
+        
+        const toast = $('<div class="medrec-toast d-flex align-items-center justify-content-between"></div>')
             .css({
                 position: 'fixed',
                 bottom: '24px',
@@ -81,8 +81,21 @@ $(document).ready(function() {
                 maxWidth: '400px',
                 animation: 'toastSlideIn 0.3s ease'
             });
+
+        const textSpan = $('<span></span>').text(message);
+        const closeBtn = $('<i class="bi bi-x" style="cursor: pointer; margin-left: 12px; font-size: 1.2rem;"></i>');
+
+        toast.append(textSpan).append(closeBtn);
         $('body').append(toast);
-        setTimeout(function() { toast.fadeOut(300, function() { toast.remove(); }); }, 3000);
+        
+        const timeout = setTimeout(function() { 
+            toast.fadeOut(300, function() { toast.remove(); }); 
+        }, 3000);
+
+        closeBtn.click(function() {
+            clearTimeout(timeout);
+            toast.fadeOut(300, function() { toast.remove(); });
+        });
     }
 
     function formatModelName(model) {
@@ -279,7 +292,6 @@ $(document).ready(function() {
                     history.replaceState(null, '', '/app/');
                     return;
                 }
-                
                 // URL parsing
                 var pathParts = window.location.pathname.split('/');
                 var urlSessionId = null;
@@ -295,22 +307,12 @@ $(document).ready(function() {
                     }
                 }
 
-                var savedId = getSavedSession();
-                // 'new_chat' means user was on the new-chat welcome screen
-                if (savedId === 'new_chat') {
-                    currentSessionId = null;
-                    showWelcomeScreen();
-                    history.replaceState(null, '', '/app/');
-                    return;
-                }
-                // Check if saved session still exists
-                var found = savedId && sessions.some(function(s) { return String(s.id) === String(savedId); });
-                if (found) {
-                    loadSession(savedId);
-                } else {
-                    // Fallback to most recent
-                    loadSession(sessions[0].id);
-                }
+                // If we reach here, no valid chat ID was in the URL.
+                // We should respect the /app/ URL and show a new chat screen.
+                currentSessionId = null;
+                saveActiveSession('new_chat');
+                showWelcomeScreen();
+                history.replaceState(null, '', '/app/');
             },
             error: function() {
                 showToast('Failed to load chat history', 'error');
@@ -1168,6 +1170,68 @@ $(document).ready(function() {
             showToast('Speech recognition not supported in this browser', 'error');
         });
     }
+
+    // ==============================
+    // === PASSWORD VISIBILITY TOGGLE ===
+    // ==============================
+    $(document).on('click', '.password-toggle', function() {
+        var $input = $(this).siblings('input');
+        if ($input.attr('type') === 'password') {
+            $input.attr('type', 'text');
+            $(this).removeClass('bi-eye-slash').addClass('bi-eye');
+        } else {
+            $input.attr('type', 'password');
+            $(this).removeClass('bi-eye').addClass('bi-eye-slash');
+        }
+    });
+
+    // ==============================
+    // === PASSWORD CHANGE ===
+    // ==============================
+    $('#btn-change-password').click(function() {
+        var currentPassword = $('#current_password').val();
+        var newPassword = $('#new_password').val();
+        var confirmPassword = $('#confirm_password').val();
+        var $btn = $(this);
+
+        if (!currentPassword || !newPassword || !confirmPassword) {
+            showToast('Please fill in all fields.', 'error');
+            return;
+        }
+        if (newPassword !== confirmPassword) {
+            showToast('New passwords do not match.', 'error');
+            return;
+        }
+
+        $btn.prop('disabled', true).text('Updating...');
+
+        $.ajax({
+            url: '/api/settings/change-password/',
+            method: 'POST',
+            headers: { 'X-CSRFToken': $('input[name="csrfmiddlewaretoken"]').val() || '' },
+            contentType: 'application/json',
+            data: JSON.stringify({
+                current_password: currentPassword,
+                new_password: newPassword,
+                confirm_password: confirmPassword
+            }),
+            success: function(resp) {
+                $btn.prop('disabled', false).text('Update Password');
+                showToast(resp.message || 'Password updated successfully!', 'success');
+                $('#current_password').val('');
+                $('#new_password').val('');
+                $('#confirm_password').val('');
+            },
+            error: function(xhr) {
+                $btn.prop('disabled', false).text('Update Password');
+                var errMsg = 'Failed to update password.';
+                if (xhr.responseJSON && xhr.responseJSON.error) {
+                    errMsg = xhr.responseJSON.error;
+                }
+                showToast(errMsg, 'error');
+            }
+        });
+    });
 
     // ==============================
     // === INITIALIZE ===

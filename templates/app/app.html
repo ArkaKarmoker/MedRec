@@ -1,6 +1,7 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +10,8 @@
     <title>MedRec: Medicine Recommendation Chatbot</title>
     <!-- Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -25,10 +27,12 @@
             --border: #333333;
             --bubble-user: #19c37d;
             --bubble-bot: #0a0a0a;
-            --bubble-user-text: #ffffff; /* Default (dark theme) */
+            --bubble-user-text: #ffffff;
+            /* Default (dark theme) */
             --bg-input: #0a0a0a;
             --header-height: 48px;
-            --input-height: 105px; /* Reduced to decrease gap below last message */
+            --input-height: 105px;
+            /* Reduced to decrease gap below last message */
             --disclaimer-height: 30px;
             /* Dropdown specifics */
             --dropdown-bg: #000000;
@@ -40,6 +44,7 @@
             /* Theme Selection Active Color (Dark Mode Default) */
             --theme-selection-bg: #171717;
         }
+
         body {
             background-color: var(--bg-primary);
             color: var(--text-primary);
@@ -50,22 +55,26 @@
             overflow: hidden;
             display: flex;
         }
+
         .app-container {
             display: flex;
             width: 100%;
             height: 100%;
             position: relative;
         }
+
         .sidebar-overlay {
             display: none;
         }
+
         .sidebar {
             width: 260px;
             background-color: var(--bg-primary);
             border-right: 1px solid var(--border);
             display: flex;
             flex-direction: column;
-            padding: 6px; /* REDUCED from 10px */
+            padding: 6px;
+            /* REDUCED from 10px */
             overflow-y: auto;
             transition: transform 0.3s ease;
             z-index: 1000;
@@ -73,18 +82,23 @@
             left: 0;
             top: 0;
             height: 100%;
-            font-size: 0.85rem; /* Smaller base font */
+            font-size: 0.85rem;
+            /* Smaller base font */
         }
+
         .sidebar.closed {
             transform: translateX(-100%);
         }
+
         .sidebar::-webkit-scrollbar {
             width: 6px;
         }
+
         .sidebar::-webkit-scrollbar-thumb {
             background-color: var(--border);
             border-radius: 3px;
         }
+
         .sidebar-brand {
             display: flex;
             align-items: center;
@@ -92,6 +106,7 @@
             padding: 10px 8px 8px;
             margin-bottom: 16px;
         }
+
         .sidebar-brand .brand-logo {
             width: 32px;
             height: 32px;
@@ -105,17 +120,20 @@
             color: #ffffff;
             flex-shrink: 0;
         }
+
         .sidebar-brand .brand-text {
             font-size: 0.95rem;
             font-weight: 600;
             color: var(--text-primary);
             line-height: 1.2;
         }
+
         .sidebar-brand .brand-subtitle {
             font-size: 0.65rem;
             color: var(--text-secondary);
             font-weight: 400;
         }
+
         .sidebar-close-btn {
             display: none;
             background: none;
@@ -127,16 +145,22 @@
             padding: 4px;
             transition: color 0.2s;
         }
-        .sidebar-close-btn:hover {
-            color: var(--text-primary);
+
+        @media (hover: hover) {
+            .sidebar-close-btn:hover {
+                color: var(--text-primary);
+            }
         }
+
         .new-chat-btn {
             background-color: transparent;
             color: var(--text-primary);
             border: 1px solid var(--border);
             border-radius: 6px;
-            padding: 6px 8px; /* REDUCED from 10px */
-            margin-bottom: 6px; /* REDUCED from 10px */
+            padding: 6px 8px;
+            /* REDUCED from 10px */
+            margin-bottom: 6px;
+            /* REDUCED from 10px */
             font-weight: 500;
             display: flex;
             align-items: center;
@@ -144,20 +168,28 @@
             transition: background-color 0.2s, color 0.2s;
             font-size: 0.85rem;
         }
-        .new-chat-btn:hover {
-            background-color: var(--bg-secondary);
+
+        @media (hover: hover) {
+            .new-chat-btn:hover {
+                background-color: var(--bg-secondary);
+            }
         }
+
         .chat-search {
             background-color: var(--bg-secondary);
             border: 1px solid var(--border);
             border-radius: 6px;
-            padding: 6px 8px; /* REDUCED from 10px */
-            margin-bottom: 8px; /* REDUCED from 15px */
+            padding: 6px 8px;
+            /* REDUCED from 10px */
+            margin-bottom: 8px;
+            /* REDUCED from 15px */
             color: var(--text-secondary);
             font-size: 0.85rem;
             position: relative;
-            padding-left: 32px; /* Make space for icon */
+            padding-left: 32px;
+            /* Make space for icon */
         }
+
         .chat-search:focus {
             background-color: var(--bg-secondary);
             color: var(--text-primary);
@@ -165,9 +197,11 @@
             box-shadow: 0 0 0 0.2rem rgba(16, 163, 127, 0.25);
             outline: 0;
         }
+
         .chat-search::placeholder {
             color: var(--text-secondary);
         }
+
         .chat-search-icon {
             position: absolute;
             left: 10px;
@@ -177,32 +211,44 @@
             font-size: 0.9rem;
             pointer-events: none;
         }
+
         .chat-list {
             flex: 1;
             overflow-y: auto;
         }
+
         /* UPDATED: Chat Item styling for 3-dots support */
         .chat-item {
             background-color: transparent;
             color: var(--text-primary);
-            padding: 6px 8px; /* REDUCED from 10px */
+            padding: 6px 8px;
+            /* REDUCED from 10px */
             border-radius: 6px;
-            margin-bottom: 3px; /* REDUCED from 5px */
+            margin-bottom: 3px;
+            /* REDUCED from 5px */
             display: flex;
             align-items: center;
-            justify-content: space-between; /* Space between text and dots */
+            justify-content: space-between;
+            /* Space between text and dots */
             cursor: pointer;
             transition: background-color 0.2s;
             font-size: 0.85rem;
-            position: relative; /* Context for dropdown */
-            height: 36px; /* Fixed height for consistency */
+            position: relative;
+            /* Context for dropdown */
+            height: 36px;
+            /* Fixed height for consistency */
         }
-        .chat-item:hover {
-            background-color: var(--bg-secondary);
+
+        @media (hover: hover) {
+            .chat-item:hover {
+                background-color: var(--bg-secondary);
+            }
         }
+
         .chat-item.active {
             background-color: var(--bg-secondary);
         }
+
         /* New wrapper for text to handle truncation */
         .chat-text {
             display: flex;
@@ -213,35 +259,45 @@
             flex-grow: 1;
             margin-right: 5px;
         }
+
         .chat-text i {
-            margin-right: 6px; /* REDUCED from 10px */
+            margin-right: 6px;
+            /* REDUCED from 10px */
             font-size: 0.9rem;
             flex-shrink: 0;
         }
+
         /* 3-Dots Menu styling */
         .chat-options {
             display: flex;
             align-items: center;
             justify-content: center;
-            opacity: 1; /* Always visible */
+            opacity: 1;
+            /* Always visible */
         }
+
         .chat-options-btn {
             color: var(--text-secondary);
             padding: 0 4px;
             border-radius: 4px;
         }
-        .chat-options-btn:hover {
-            color: var(--text-primary);
-            background-color: rgba(255,255,255,0.1);
+
+        @media (hover: hover) {
+            .chat-options-btn:hover {
+                color: var(--text-primary);
+                background-color: rgba(255, 255, 255, 0.1);
+            }
         }
+
         /* Custom Dropdown for Chat Options to match theme */
         .dropdown-menu-custom {
             background-color: var(--bg-primary);
             border: 1px solid var(--border);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
             min-width: 140px;
             z-index: 9999;
         }
+
         .dropdown-menu-custom .dropdown-item {
             color: var(--text-primary);
             font-size: 0.8rem;
@@ -250,73 +306,99 @@
             align-items: center;
             gap: 8px;
         }
-        .dropdown-menu-custom .dropdown-item:hover {
-            background-color: var(--bg-secondary);
-            color: var(--text-primary);
+
+        @media (hover: hover) {
+            .dropdown-menu-custom .dropdown-item:hover {
+                background-color: var(--bg-secondary);
+                color: var(--text-primary);
+            }
         }
+
         .dropdown-menu-custom .dropdown-divider {
             border-top-color: var(--border);
             margin: 4px 0;
         }
-        .dropdown-menu-custom .dropdown-item.text-danger:hover {
-            background-color: rgba(220, 53, 69, 0.1);
+
+        @media (hover: hover) {
+            .dropdown-menu-custom .dropdown-item.text-danger:hover {
+                background-color: rgba(220, 53, 69, 0.1);
+            }
         }
-        
+
         /* Model Selection Dropdown Theme Support */
         .dropdown-menu-model {
             background-color: var(--bg-primary);
             border: 1px solid var(--border);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         }
+
         .dropdown-menu-model .dropdown-item:not(.active) {
             color: var(--text-primary);
         }
-        .dropdown-menu-model .dropdown-item:not(.active):hover {
-            background-color: var(--bg-secondary);
-            color: var(--text-primary);
+
+        @media (hover: hover) {
+            .dropdown-menu-model .dropdown-item:not(.active):hover {
+                background-color: var(--bg-secondary);
+                color: var(--text-primary);
+            }
         }
+
         .dropdown-menu-model .dropdown-item.disabled {
             color: var(--text-secondary) !important;
             opacity: 0.6;
         }
+
         .dropdown-menu-model .dropdown-divider {
             border-top-color: var(--border);
         }
+
         .dropdown-menu-model .dropdown-header {
             color: var(--text-secondary);
         }
+
         .dropdown-menu-model .dropdown-item:not(.active) small {
             color: var(--text-secondary) !important;
         }
+
         .dropdown-menu-model .dropdown-item.active {
             color: white !important;
         }
+
         .dropdown-menu-model .dropdown-item.active small {
             color: rgba(255, 255, 255, 0.8) !important;
         }
-        
+
         /* Thin Scrollbar for Model Dropdown */
         .dropdown-menu-model::-webkit-scrollbar {
             width: 3px;
         }
+
         .dropdown-menu-model::-webkit-scrollbar-track {
             background: transparent;
         }
+
         .dropdown-menu-model::-webkit-scrollbar-thumb {
             background-color: var(--border);
             border-radius: 10px;
         }
-        .dropdown-menu-model::-webkit-scrollbar-thumb:hover {
-            background-color: var(--text-secondary);
+
+        @media (hover: hover) {
+            .dropdown-menu-model::-webkit-scrollbar-thumb:hover {
+                background-color: var(--text-secondary);
+            }
         }
 
         .sidebar-footer {
             border-top: 1px solid var(--border);
-            padding-top: 6px; /* REDUCED from 10px */
-            margin-top: 6px; /* REDUCED from 10px */
+            padding-top: 6px;
+            /* REDUCED from 10px */
+            margin-top: 6px;
+            /* REDUCED from 10px */
         }
+
         .sidebar-item {
-            padding: 6px 8px; /* REDUCED from 10px */
+            padding: 6px 8px;
+            /* REDUCED from 10px */
             border-radius: 6px;
             display: flex;
             align-items: center;
@@ -325,19 +407,26 @@
             font-size: 0.85rem;
             cursor: pointer;
         }
-        .sidebar-item:hover {
-            background-color: var(--bg-secondary);
+
+        @media (hover: hover) {
+            .sidebar-item:hover {
+                background-color: var(--bg-secondary);
+            }
         }
+
         .sidebar-item i {
-            margin-right: 6px; /* REDUCED from 10px */
+            margin-right: 6px;
+            /* REDUCED from 10px */
             font-size: 0.9rem;
         }
+
         .theme-toggle-btn {
             background-color: var(--bg-secondary);
             color: var(--text-primary);
             border: 1px solid var(--border);
             border-radius: 6px;
-            padding: 6px; /* REDUCED from 8px */
+            padding: 6px;
+            /* REDUCED from 8px */
             display: flex;
             align-items: center;
             justify-content: center;
@@ -345,19 +434,26 @@
             transition: background-color 0.2s;
             font-size: 0.9rem;
         }
-        .theme-toggle-btn:hover {
-            background-color: #3e3f4b;
+
+        @media (hover: hover) {
+            .theme-toggle-btn:hover {
+                background-color: #3e3f4b;
+            }
         }
+
         .user-profile {
             display: flex;
             align-items: center;
-            padding: 6px 8px; /* REDUCED from 10px */
+            padding: 6px 8px;
+            /* REDUCED from 10px */
             border-radius: 6px;
             background-color: var(--bg-secondary);
             font-size: 0.85rem;
         }
+
         .user-avatar {
-            width: 26px; /* REDUCED from 32px */
+            width: 26px;
+            /* REDUCED from 32px */
             height: 26px;
             border-radius: 50%;
             background-color: var(--accent);
@@ -365,17 +461,22 @@
             align-items: center;
             justify-content: center;
             font-weight: bold;
-            margin-right: 8px; /* REDUCED from 10px */
+            margin-right: 8px;
+            /* REDUCED from 10px */
             font-size: 0.75rem;
         }
+
         .upgrade-btn {
             background-color: var(--accent);
             color: #ffffff;
             border-radius: 6px;
-            padding: 3px 8px; /* REDUCED from 5px 10px */
-            font-size: 0.75rem; /* REDUCED from 0.85rem */
+            padding: 3px 8px;
+            /* REDUCED from 5px 10px */
+            font-size: 0.75rem;
+            /* REDUCED from 0.85rem */
             margin-left: auto;
         }
+
         .main-content {
             flex: 1;
             display: flex;
@@ -385,9 +486,11 @@
             transition: margin-left 0.3s ease;
             position: relative;
         }
+
         .main-content.full {
             margin-left: 0 !important;
         }
+
         .chat-header {
             background-color: var(--bg-chat);
             border-bottom: none;
@@ -405,6 +508,7 @@
             height: var(--header-height);
             z-index: 2;
         }
+
         .chat-header .header-title {
             font-size: 1rem;
             font-weight: 500;
@@ -414,12 +518,14 @@
             white-space: nowrap;
             color: var(--text-primary);
         }
+
         .chat-header .share-btn {
             position: absolute;
             right: 20px;
             color: var(--text-secondary);
             cursor: pointer;
         }
+
         .chat-header .sidebar-toggle {
             position: absolute;
             left: 20px;
@@ -428,9 +534,11 @@
             font-size: 1.4rem;
             display: none;
         }
+
         .chat-header .sidebar-toggle.show {
             display: block;
         }
+
         .chat-history {
             overflow-y: auto;
             /* UPDATED: Match ChatGPT/Grok/DeepSeek padding (max-width centered, side padding) */
@@ -446,24 +554,30 @@
             padding-bottom: calc(var(--input-height) + var(--disclaimer-height) + 24px);
             z-index: 1;
         }
+
         .chat-history::-webkit-scrollbar {
             width: 6px;
         }
+
         .chat-history::-webkit-scrollbar-thumb {
             background-color: var(--border);
             border-radius: 3px;
         }
+
         .message {
             margin-bottom: 20px;
             display: flex;
             align-items: flex-start;
         }
+
         .user-message {
             justify-content: flex-end;
         }
+
         .bot-message {
             justify-content: flex-start;
         }
+
         .avatar {
             width: 32px;
             height: 32px;
@@ -471,6 +585,7 @@
             margin: 0 10px;
             flex-shrink: 0;
         }
+
         .user-avatar {
             background-color: var(--bubble-user);
             color: #ffffff;
@@ -479,44 +594,58 @@
             justify-content: center;
             font-weight: bold;
         }
+
         .bot-avatar {
-            background-color: var(--accent);
-            color: #ffffff;
+            background-color: transparent;
+            background-image: url("{% static 'images/logo.png' %}");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            color: transparent;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: bold;
         }
+
         /* UPDATED: Wrapper for bubble + footer */
         .message-content-wrapper {
             display: flex;
             flex-direction: column;
             max-width: 80%;
         }
+
         .user-message .message-content-wrapper {
             align-items: flex-end;
         }
+
         .bot-message .message-content-wrapper {
             align-items: flex-start;
         }
+
         .message-bubble {
             padding: 12px 18px;
             border-radius: 12px;
-            max-width: 100%; /* Fills the wrapper */
+            max-width: 100%;
+            /* Fills the wrapper */
             font-size: 0.95rem;
             line-height: 1.5;
             word-wrap: break-word;
         }
+
         .user-bubble {
             background-color: var(--bubble-user);
-            color: var(--bubble-user-text); /* Now controlled by CSS variable */
+            color: var(--bubble-user-text);
+            /* Now controlled by CSS variable */
             border-bottom-right-radius: 4px;
         }
+
         .bot-bubble {
             background-color: var(--bubble-bot);
             color: var(--text-primary);
             border-bottom-left-radius: 4px;
         }
+
         /* NEW: Footer for navigation and actions */
         .message-footer {
             display: flex;
@@ -525,10 +654,12 @@
             padding: 4px 8px;
             color: var(--text-secondary);
         }
+
         .message-actions {
             display: flex;
             gap: 8px;
         }
+
         .action-btn {
             background: none;
             border: none;
@@ -537,19 +668,25 @@
             font-size: 1rem;
             transition: color 0.2s;
         }
-        .action-btn:hover {
-            color: var(--text-primary);
+
+        @media (hover: hover) {
+            .action-btn:hover {
+                color: var(--text-primary);
+            }
         }
+
         .action-btn:disabled {
             color: var(--border);
             cursor: not-allowed;
         }
+
         /* NEW: Response navigation styles */
         .response-nav {
             display: flex;
             align-items: center;
             gap: 5px;
         }
+
         .nav-btn {
             background: none;
             border: none;
@@ -559,25 +696,33 @@
             padding: 0 4px;
             line-height: 1;
         }
-        .nav-btn:hover {
-            color: var(--text-primary);
+
+        @media (hover: hover) {
+            .nav-btn:hover {
+                color: var(--text-primary);
+            }
         }
+
         .nav-btn:disabled {
             color: var(--border);
             cursor: not-allowed;
         }
+
         .response-counter {
             font-size: 0.85rem;
             color: var(--text-secondary);
-            min-width: 25px; /* Prevents layout shift */
+            min-width: 25px;
+            /* Prevents layout shift */
             text-align: center;
         }
+
         .loading {
             display: flex;
             align-items: center;
             color: var(--text-secondary);
             font-style: italic;
         }
+
         .loading::before {
             content: '';
             width: 16px;
@@ -588,14 +733,22 @@
             animation: spin 1s linear infinite;
             margin-right: 8px;
         }
+
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
+
         /* UPDATED: Input area now matches ChatGPT/Grok/DeepSeek layout */
         .input-area {
             border-top: none;
-            padding: 16px 16px 8px; /* Reduced bottom padding to lower it */
+            padding: 16px 16px 8px;
+            /* Reduced bottom padding to lower it */
             display: flex;
             justify-content: center;
             position: absolute;
@@ -608,6 +761,7 @@
             margin: 0 auto;
             width: 100%;
         }
+
         .input-wrapper {
             background-color: var(--bg-input);
             border-radius: 30px;
@@ -616,16 +770,19 @@
             flex-direction: column;
             align-items: stretch;
             width: 100%;
-            max-width: 100%; /* Full width within container */
+            max-width: 100%;
+            /* Full width within container */
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
             transition: all 0.3s ease;
             border: 1px solid var(--border);
         }
+
         .input-wrapper:focus-within {
             box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.4),
-                        0 12px 35px rgba(0, 0, 0, 0.35);
+                0 12px 35px rgba(0, 0, 0, 0.35);
             border-color: var(--accent);
         }
+
         .input-area textarea {
             background: transparent;
             border: none;
@@ -639,31 +796,40 @@
             padding: 0;
             margin: 0;
         }
+
         .input-area textarea::placeholder {
             color: var(--text-secondary);
         }
+
         .input-controls {
             display: flex;
             align-items: center;
             margin-top: -8px;
         }
+
         .dropdown.model-select {
             margin-right: auto;
         }
+
         .input-icons {
             display: flex;
             gap: 10px;
             margin-left: auto;
         }
+
         .input-icon {
             color: var(--text-secondary);
             cursor: pointer;
             font-size: 1.2rem;
             transition: color 0.2s;
         }
-        .input-icon:hover {
-            color: var(--text-primary);
+
+        @media (hover: hover) {
+            .input-icon:hover {
+                color: var(--text-primary);
+            }
         }
+
         .send-btn {
             background-color: var(--accent);
             color: #ffffff;
@@ -677,13 +843,18 @@
             transition: all 0.2s ease;
             flex-shrink: 0;
         }
-        .send-btn:hover {
-            background-color: #0e8c6a;
-            transform: scale(1.05);
+
+        @media (hover: hover) {
+            .send-btn:hover {
+                background-color: #0e8c6a;
+                transform: scale(1.05);
+            }
         }
+
         .send-btn:active {
             transform: scale(0.95);
         }
+
         .disclaimer {
             text-align: center;
             background-color: var(--bg-chat);
@@ -697,10 +868,12 @@
             z-index: 2;
             padding-bottom: 10px;
         }
+
         .examples-container {
             text-align: center;
             margin: 20px 0;
         }
+
         .example-btn {
             background-color: var(--bg-secondary);
             color: var(--text-primary);
@@ -711,9 +884,13 @@
             font-size: 0.85rem;
             transition: background-color 0.2s;
         }
-        .example-btn:hover {
-            background-color: #3e3f4b;
+
+        @media (hover: hover) {
+            .example-btn:hover {
+                background-color: #3e3f4b;
+            }
         }
+
         /* Light Theme Variables (for toggle) */
         .light-theme {
             --bg-primary: #f0f2f5;
@@ -725,7 +902,8 @@
             --border: #dee2e6;
             --bubble-user: #e2ffc7;
             --bubble-bot: #f7f7f8;
-            --bubble-user-text: #202123; /* Dark text in light theme */
+            --bubble-user-text: #202123;
+            /* Dark text in light theme */
             --bg-input: #ffffff;
             --dropdown-bg: #ffffff;
             --dropdown-hover: #f0f2f5;
@@ -734,18 +912,23 @@
             /* Theme Selection Active Color (Light Mode) */
             --theme-selection-bg: #e9ecef;
         }
+
         .light-theme .bot-bubble {
             color: #202123;
         }
+
         .light-theme .input-wrapper {
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
         }
+
         .light-theme .input-wrapper:focus-within {
             box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.3),
-                        0 12px 35px rgba(0, 0, 0, 0.15);
+                0 12px 35px rgba(0, 0, 0, 0.15);
         }
+
         /* Media Queries for Responsiveness */
         @media (max-width: 768px) {
+
             /* === SIDEBAR === */
             .sidebar {
                 position: fixed;
@@ -757,6 +940,7 @@
                 z-index: 1100;
                 box-shadow: none;
             }
+
             .sidebar.open {
                 left: 0;
                 box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
@@ -773,6 +957,7 @@
                 background: rgba(0, 0, 0, 0.5);
                 z-index: 1050;
             }
+
             .sidebar-overlay.show {
                 display: block;
             }
@@ -787,15 +972,18 @@
             .chat-header {
                 padding: 8px 12px;
             }
+
             .chat-header .sidebar-toggle {
                 display: block;
                 position: absolute;
                 left: 12px;
             }
+
             .chat-header .header-title {
                 font-size: 0.85rem;
                 max-width: 55%;
             }
+
             .chat-header .share-btn {
                 right: 12px;
                 font-size: 0.85rem;
@@ -813,23 +1001,28 @@
             .message-content-wrapper {
                 max-width: 90% !important;
             }
+
             .avatar {
                 width: 28px;
                 height: 28px;
                 margin: 0 6px;
                 font-size: 0.7rem;
             }
+
             .message-bubble {
                 padding: 10px 14px;
                 font-size: 0.88rem;
             }
+
             .message-footer {
                 gap: 6px;
                 padding: 3px 4px;
             }
+
             .action-btn {
                 font-size: 0.85rem;
             }
+
             .model-name {
                 font-size: 0.65rem;
             }
@@ -838,32 +1031,40 @@
             .input-area {
                 padding: 8px 10px 12px;
             }
+
             .input-wrapper {
                 max-width: 100%;
                 margin: 0;
                 padding: 10px 14px;
                 border-radius: 24px;
             }
+
             .input-area textarea {
                 font-size: 0.88rem;
             }
+
             .input-controls {
                 flex-wrap: wrap;
                 gap: 6px;
             }
+
             .form-check-label {
                 font-size: 0.75rem;
             }
+
             #modelDropdown {
                 font-size: 0.7rem !important;
                 padding: 2px 10px !important;
             }
+
             .input-icons {
                 gap: 6px;
             }
+
             .input-icon {
                 font-size: 1rem;
             }
+
             .send-btn {
                 width: 32px;
                 height: 32px;
@@ -874,9 +1075,11 @@
             #welcome-message {
                 font-size: 1.1rem !important;
             }
+
             .examples-container {
                 margin: 10px 0;
             }
+
             .example-btn {
                 font-size: 0.75rem;
                 padding: 6px 12px;
@@ -893,10 +1096,12 @@
                 right: 0;
                 transform: none;
             }
+
             .settings-modal .modal-dialog.modal-dialog-centered {
                 align-items: flex-end;
                 min-height: 100%;
             }
+
             .settings-modal .modal-content {
                 min-height: 82vh;
                 border-radius: 20px 20px 0 0;
@@ -905,19 +1110,23 @@
                 display: flex;
                 flex-direction: column;
             }
+
             .settings-modal .modal-header {
                 padding: 16px 20px 8px;
                 flex-shrink: 0;
             }
+
             .settings-modal .modal-title {
                 font-size: 1.15rem;
             }
+
             .settings-modal .modal-body {
                 flex-direction: column;
                 height: auto;
                 flex: 1;
                 overflow-y: auto;
             }
+
             .settings-sidebar {
                 width: 100% !important;
                 border-right: none !important;
@@ -930,9 +1139,11 @@
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: none;
             }
+
             .settings-sidebar::-webkit-scrollbar {
                 display: none;
             }
+
             .settings-nav-item {
                 white-space: nowrap;
                 padding: 7px 14px;
@@ -942,20 +1153,24 @@
                 background: transparent;
                 transition: background-color 0.2s, color 0.2s;
             }
+
             .settings-nav-item.active {
                 background-color: var(--bg-secondary);
                 color: var(--text-primary);
             }
+
             .settings-nav-item i {
                 margin-right: 5px;
                 font-size: 0.9rem;
             }
+
             .settings-content-area {
                 width: 100% !important;
                 padding: 16px 20px;
                 overflow-y: auto;
                 flex: 1;
             }
+
             .setting-row {
                 flex-direction: row;
                 align-items: center;
@@ -963,25 +1178,31 @@
                 gap: 12px;
                 padding: 14px 0;
             }
+
             .setting-label {
                 font-size: 0.9rem;
             }
+
             .setting-desc {
                 max-width: 60%;
                 font-size: 0.75rem;
             }
+
             .theme-selector {
                 flex-wrap: wrap;
                 gap: 8px;
             }
+
             .theme-card {
                 min-width: 75px;
                 padding: 10px;
             }
+
             .theme-card i {
                 font-size: 1.2rem;
                 margin-bottom: 4px;
             }
+
             .theme-card span {
                 font-size: 0.75rem;
             }
@@ -1002,14 +1223,17 @@
             .sidebar-brand {
                 padding: 8px 6px 6px;
             }
+
             .sidebar-brand .brand-logo {
                 width: 28px;
                 height: 28px;
                 font-size: 0.85rem;
             }
+
             .sidebar-brand .brand-text {
                 font-size: 0.88rem;
             }
+
             .sidebar-close-btn {
                 display: block;
             }
@@ -1021,48 +1245,62 @@
                 font-size: 0.78rem;
                 max-width: 45%;
             }
+
             .chat-header .share-btn {
                 font-size: 0.75rem;
             }
+
             .message-content-wrapper {
                 max-width: 95% !important;
             }
+
             .input-wrapper {
                 padding: 8px 12px;
                 border-radius: 20px;
             }
+
             .settings-modal .modal-body {
                 max-height: 60vh;
             }
         }
 
         @media (min-width: 769px) {
-            .sidebar.closed ~ .main-content {
+            .sidebar.closed~.main-content {
                 margin-left: 0;
             }
+
             .sidebar.closed {
                 transform: translateX(-100%);
             }
+
             .main-content {
                 margin-left: 260px;
             }
         }
+
         .model-name {
             font-size: 0.75rem;
             color: var(--text-secondary);
-            margin-left: auto;  /* Pushes it to the right */
+            margin-left: auto;
+            /* Pushes it to the right */
             white-space: nowrap;
         }
+
         .form-switch .form-check-input {
-            background-color: var(--bg-secondary); /* Off state */
+            background-color: var(--bg-secondary);
+            /* Off state */
             border-color: var(--border);
         }
+
         .form-switch .form-check-input:checked {
-            background-color: var(--accent); /* On state, green like your accent */
+            background-color: var(--accent);
+            /* On state, green like your accent */
         }
+
         .form-check-label {
             color: var(--text-primary);
-            font-size: 0.85rem; /* Match sidebar font */
+            font-size: 0.85rem;
+            /* Match sidebar font */
         }
 
         /* ------------------------------------------- */
@@ -1071,29 +1309,35 @@
         .settings-modal {
             z-index: 1200 !important;
         }
+
         /* Zoom-in animation for Settings Modal */
         .settings-modal.fade .modal-dialog {
             transform: scale(0.7);
             opacity: 0;
             transition: transform 0.3s ease, opacity 0.3s ease;
         }
+
         .settings-modal.show .modal-dialog {
             transform: scale(1);
             opacity: 1;
         }
+
         /* Zoom-in animation for Share Modal */
         .app-modal.fade .modal-dialog {
             transform: scale(0.7);
             opacity: 0;
             transition: transform 0.3s ease, opacity 0.3s ease;
         }
+
         .app-modal.show .modal-dialog {
             transform: scale(1);
             opacity: 1;
         }
-        .settings-modal + .modal-backdrop {
+
+        .settings-modal+.modal-backdrop {
             z-index: 1150 !important;
         }
+
         .settings-modal .modal-content {
             background-color: var(--bg-primary);
             border: 1px solid var(--border);
@@ -1102,26 +1346,34 @@
             overflow: hidden;
             min-height: 500px;
         }
+
         .settings-modal .modal-header {
             border-bottom: none;
             padding: 16px 24px;
         }
+
         .settings-modal .modal-title {
             font-weight: 600;
             font-size: 1.1rem;
         }
+
         .settings-modal .btn-close {
-            filter: invert(1) grayscale(100%); /* Make 'X' white */
+            filter: invert(1) grayscale(100%);
+            /* Make 'X' white */
             opacity: 0.7;
         }
+
         .light-theme .settings-modal .btn-close {
             filter: none;
         }
+
         .settings-modal .modal-body {
             padding: 0;
             display: flex;
-            height: 450px; /* Fixed height for scrollable areas */
+            height: 450px;
+            /* Fixed height for scrollable areas */
         }
+
         /* Settings Sidebar */
         .settings-sidebar {
             width: 30%;
@@ -1129,6 +1381,7 @@
             padding: 10px 16px;
             border-right: none;
         }
+
         .settings-nav-item {
             display: flex;
             align-items: center;
@@ -1141,30 +1394,40 @@
             font-size: 0.9rem;
             font-weight: 500;
         }
+
         .settings-nav-item i {
             margin-right: 12px;
             font-size: 1.1rem;
         }
-        .settings-nav-item:hover {
-            background-color: var(--bg-secondary);
-            color: var(--text-primary);
+
+        @media (hover: hover) {
+            .settings-nav-item:hover {
+                background-color: var(--bg-secondary);
+                color: var(--text-primary);
+            }
         }
+
         .settings-nav-item.active {
             background-color: var(--bg-secondary);
             color: var(--text-primary);
         }
+
         /* Settings Content */
         .settings-content-area {
             width: 70%;
             padding: 20px 32px;
             overflow-y: auto;
         }
+
         .settings-section {
-            display: none; /* Hidden by default */
+            display: none;
+            /* Hidden by default */
         }
+
         .settings-section.active {
             display: block;
         }
+
         .setting-row {
             display: flex;
             justify-content: space-between;
@@ -1172,29 +1435,35 @@
             padding: 16px 0;
             border-bottom: 1px solid var(--border);
         }
+
         .setting-row:last-child {
             border-bottom: none;
         }
+
         .setting-label {
             font-size: 0.95rem;
             font-weight: 500;
         }
+
         .setting-desc {
             font-size: 0.8rem;
             color: var(--text-secondary);
             margin-top: 4px;
             max-width: 400px;
         }
+
         .setting-value {
             color: var(--text-secondary);
             font-size: 0.9rem;
         }
+
         /* Theme Selection Cards */
         .theme-selector {
             display: flex;
             gap: 12px;
             margin-top: 10px;
         }
+
         .theme-card {
             flex: 1;
             background-color: var(--bg-secondary);
@@ -1205,23 +1474,31 @@
             cursor: pointer;
             transition: all 0.2s;
         }
+
         .theme-card i {
             font-size: 1.5rem;
             margin-bottom: 8px;
             display: block;
         }
+
         .theme-card span {
             font-size: 0.85rem;
         }
+
         /* UPDATED: Uses theme-aware CSS variable */
-        .theme-card:hover {
-            background-color: var(--theme-selection-bg);
+        @media (hover: hover) {
+            .theme-card:hover {
+                background-color: var(--theme-selection-bg);
+            }
         }
+
         /* UPDATED: Uses theme-aware CSS variable */
         .theme-card.active {
-            border-color: var(--text-primary); /* Highlight border */
+            border-color: var(--text-primary);
+            /* Highlight border */
             background-color: var(--theme-selection-bg);
         }
+
         /* Outline Buttons (Red/Standard) */
         .btn-outline-custom {
             border: 1px solid var(--border);
@@ -1231,10 +1508,14 @@
             font-size: 0.85rem;
             background: transparent;
         }
-        .btn-outline-custom:hover {
-            background-color: var(--bg-secondary);
-            color: var(--text-primary);
+
+        @media (hover: hover) {
+            .btn-outline-custom:hover {
+                background-color: var(--bg-secondary);
+                color: var(--text-primary);
+            }
         }
+
         .btn-outline-danger-custom {
             border: 1px solid var(--danger-color);
             color: var(--danger-color);
@@ -1243,10 +1524,31 @@
             font-size: 0.85rem;
             background: transparent;
         }
-        .btn-outline-danger-custom:hover {
-            background-color: rgba(245, 108, 108, 0.1);
-            color: var(--danger-color);
+
+        @media (hover: hover) {
+            .btn-outline-danger-custom:hover {
+                background-color: rgba(245, 108, 108, 0.1);
+                color: var(--danger-color);
+            }
         }
+
+        /* Settings Input */
+        .settings-input {
+            background-color: var(--bg-input) !important;
+            border: 1px solid var(--border) !important;
+            color: var(--text-primary) !important;
+            border-radius: 8px !important;
+        }
+
+        .settings-input:focus {
+            box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.4) !important;
+            border-color: var(--accent) !important;
+        }
+
+        .light-theme .settings-input:focus {
+            box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.3) !important;
+        }
+
         /* Custom Select */
         .settings-select {
             background-color: var(--bg-secondary);
@@ -1257,6 +1559,7 @@
             outline: none;
             cursor: pointer;
         }
+
         /* Export Box */
         .export-box {
             background-color: var(--bg-secondary);
@@ -1267,51 +1570,64 @@
             justify-content: space-between;
             align-items: center;
         }
+
         .export-info {
             font-size: 0.8rem;
             color: var(--text-secondary);
         }
+
         .export-link {
             color: #4a9eff;
             text-decoration: none;
         }
+
         /* Scrollbar for modal content */
         .settings-content-area::-webkit-scrollbar {
             width: 6px;
         }
+
         .settings-content-area::-webkit-scrollbar-thumb {
             background-color: var(--border);
             border-radius: 3px;
         }
+
         /* App Modal Styles */
         .app-modal {
-            z-index: 1300 !important; /* Ensure modals are above the sidebar (z-index 1100) on mobile */
+            z-index: 1300 !important;
+            /* Ensure modals are above the sidebar (z-index 1100) on mobile */
         }
+
         .app-modal .modal-content {
             background-color: var(--bg-primary);
             border: 1px solid var(--border);
             color: var(--text-primary);
             border-radius: 16px;
         }
+
         .app-modal .btn-close {
             filter: invert(1) grayscale(100%);
             opacity: 0.7;
         }
+
         .light-theme .app-modal .btn-close {
             filter: none;
         }
+
         .app-modal .modal-header {
             border-bottom: 1px solid var(--border);
             padding: 16px 24px;
         }
+
         .app-modal .modal-footer {
             border-top: 1px solid var(--border);
             padding: 12px 24px;
         }
+
         .app-modal .modal-title {
             font-weight: 600;
             font-size: 1rem;
         }
+
         .sidebar-section-label {
             font-size: 0.7rem;
             color: var(--text-secondary);
@@ -1320,10 +1636,19 @@
             letter-spacing: 0.5px;
             font-weight: 600;
         }
+
         @keyframes toastSlideIn {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
         }
+
         /* Shared Links View Overrides */
         #sharedLinksView {
             width: 100%;
@@ -1331,153 +1656,128 @@
             flex-direction: column;
             flex: 1;
         }
+
         #sharedLinksView .modal-body {
             display: block !important;
             padding: 8px 24px !important;
             height: auto !important;
         }
+
         #sharedLinksList {
             gap: 0 !important;
         }
     </style>
     {% include "partials/theme_script.html" %}
 </head>
+
 <body>
     <div class="app-container">
         <div class="sidebar-overlay" id="sidebar-overlay"></div>
         <div class="sidebar">
             <div class="sidebar-brand">
-                <div class="brand-logo" style="background: transparent; color: inherit; width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center;"><img src="{% static 'images/logo.png' %}" alt="MedRec Logo" style="width: 100%; height: 100%; object-fit: contain;"></div>
+                <div class="brand-logo"
+                    style="background: transparent; color: inherit; width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center;">
+                    <img src="{% static 'images/logo.png' %}" alt="MedRec Logo"
+                        style="width: 100%; height: 100%; object-fit: contain;"></div>
                 <div>
                     <div class="brand-text">MedRec</div>
                     <div class="brand-subtitle">Medicine Recommendation Chatbot</div>
                 </div>
-                <button class="sidebar-close-btn" id="sidebar-close-mobile"><i class="bi bi-chevron-double-left"></i></button>
+                <button class="sidebar-close-btn" id="sidebar-close-mobile"><i
+                        class="bi bi-chevron-double-left"></i></button>
             </div>
             <button class="new-chat-btn"><i class="bi bi-plus-circle me-2"></i>New chat</button>
             <div class="position-relative">
-                <input type="text" class="chat-search form-control" placeholder="Search chats...">
+                <input type="search" class="chat-search form-control" placeholder="Search chats..." autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');">
                 <i class="bi bi-search chat-search-icon"></i>
             </div>
             <div class="chat-list" id="chat-list">
-                <div class="chat-item active">
-                    <div class="chat-text"><i class="bi bi-chat-left-dots"></i>Medicine Recommendations</div>
-                    <div class="dropdown chat-options">
-                        <i class="bi bi-three-dots-vertical chat-options-btn" data-bs-toggle="dropdown" aria-expanded="false"></i>
-                        <ul class="dropdown-menu dropdown-menu-custom">
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-pencil"></i> Rename</a></li>
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-pin-angle"></i> Pin</a></li>
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-share"></i> Share</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash"></i> Delete</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="chat-item">
-                    <div class="chat-text"><i class="bi bi-chat-left-dots"></i>Side Effects Query</div>
-                    <div class="dropdown chat-options">
-                        <i class="bi bi-three-dots-vertical chat-options-btn" data-bs-toggle="dropdown" aria-expanded="false"></i>
-                        <ul class="dropdown-menu dropdown-menu-custom">
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-pencil"></i> Rename</a></li>
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-pin-angle"></i> Pin</a></li>
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-share"></i> Share</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash"></i> Delete</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="chat-item">
-                    <div class="chat-text"><i class="bi bi-chat-left-dots"></i>Dosage Instructions</div>
-                    <div class="dropdown chat-options">
-                        <i class="bi bi-three-dots-vertical chat-options-btn" data-bs-toggle="dropdown" aria-expanded="false"></i>
-                        <ul class="dropdown-menu dropdown-menu-custom">
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-pencil"></i> Rename</a></li>
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-pin-angle"></i> Pin</a></li>
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-share"></i> Share</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash"></i> Delete</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="chat-item">
-                    <div class="chat-text"><i class="bi bi-chat-left-dots"></i>Generic Names</div>
-                    <div class="dropdown chat-options">
-                        <i class="bi bi-three-dots-vertical chat-options-btn" data-bs-toggle="dropdown" aria-expanded="false"></i>
-                        <ul class="dropdown-menu dropdown-menu-custom">
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-pencil"></i> Rename</a></li>
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-pin-angle"></i> Pin</a></li>
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-share"></i> Share</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash"></i> Delete</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="chat-item">
-                    <div class="chat-text"><i class="bi bi-chat-left-dots"></i>Drug Interactions</div>
-                    <div class="dropdown chat-options">
-                        <i class="bi bi-three-dots-vertical chat-options-btn" data-bs-toggle="dropdown" aria-expanded="false"></i>
-                        <ul class="dropdown-menu dropdown-menu-custom">
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-pencil"></i> Rename</a></li>
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-pin-angle"></i> Pin</a></li>
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-share"></i> Share</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash"></i> Delete</a></li>
-                        </ul>
+                <div class="d-flex justify-content-center mt-4">
+                    <div class="spinner-border text-secondary spinner-border-sm" role="status">
+                        <span class="visually-hidden">Loading chats...</span>
                     </div>
                 </div>
             </div>
             <div class="sidebar-footer">
                 <div class="sidebar-item" id="settings-btn"><i class="bi bi-gear"></i>Settings</div>
                 <div class="sidebar-item"><i class="bi bi-question-circle"></i>Help</div>
-                <div class="sidebar-item" style="margin-top: 6px; cursor: pointer;" onclick="window.location.href='{% url 'logout' %}'">
+                <div class="sidebar-item" style="margin-top: 6px; cursor: pointer;"
+                    onclick="window.location.href='{% url 'logout' %}'">
                     <i class="bi bi-box-arrow-right"></i> Logout
                 </div>
                 <div class="user-profile">
                     <div class="user-avatar">{{ user.first_name|default:user.email|first|upper }}</div>
                     <span>{{ user.first_name|default:user.email }}</span>
-                    <span class="upgrade-btn"><i class="bi bi-stars"></i> Upgrade</span>
+                    <a href="https://www.kaggle.com/code/arkakarmoker/medicine-analytics-of-bangladesh" target="_blank" class="upgrade-btn" style="text-decoration: none;"><i class="bi bi-bar-chart-line"></i> Dataset EDA</a>
                 </div>
             </div>
         </div>
         <div class="main-content">
             <div class="chat-header">
                 <span class="sidebar-toggle" id="sidebar-toggle-open"><i class="bi bi-list"></i></span>
-                <span class="sidebar-toggle show" id="sidebar-toggle-close" style="display: none;"><i class="bi bi-chevron-double-left"></i></span>
+                <span class="sidebar-toggle show" id="sidebar-toggle-close" style="display: none;"><i
+                        class="bi bi-chevron-double-left"></i></span>
                 <span class="header-title" id="chat-header-title">New Chat</span>
-                <span class="share-btn"><i class="bi bi-reply-fill fs-5" style="transform: scaleX(-1); display: inline-block;"></i><span class="d-none d-md-inline"> Share</span></span>
+                <span class="share-btn"><i class="bi bi-reply-fill fs-5"
+                        style="transform: scaleX(-1); display: inline-block;"></i><span class="d-none d-md-inline">
+                        Share</span></span>
             </div>
             <div class="chat-history" id="chat-history">
+                {% if not active_chat_uuid %}
                 <div class="message bot-message">
                     <div class="avatar bot-avatar">M</div>
                     <div class="message-content-wrapper">
                         <div class="message-bubble bot-bubble">
-                            Hey there! I'm MedRec, your AI-powered medicine recommendation chatbot. I can help with indications, side effects, dosages, generic names, and more based on our dataset. Ask away or try an example below!
+                            Hey there! I'm MedRec, your AI-powered medicine recommendation chatbot. I can help with
+                            indications, side effects, dosages, generic names, and more based on our dataset. Ask away
+                            or try an example below!
                         </div>
                         <div class="message-footer">
                             <div class="response-nav" style="display: none;">
-                                <button class="nav-btn prev-response" disabled="" data-bs-toggle="tooltip" data-bs-placement="top" title="Previous response">&lt;</button>
+                                <button class="nav-btn prev-response" disabled="" data-bs-toggle="tooltip"
+                                    data-bs-placement="top" title="Previous response">&lt;</button>
                                 <span class="response-counter">1/1</span>
-                                <button class="nav-btn next-response" disabled="" data-bs-toggle="tooltip" data-bs-placement="top" title="Next response">&gt;</button>
+                                <button class="nav-btn next-response" disabled="" data-bs-toggle="tooltip"
+                                    data-bs-placement="top" title="Next response">&gt;</button>
                             </div>
                             <div class="message-actions">
-                                <button class="action-btn copy" data-bs-toggle="tooltip" data-bs-placement="top" title="Copy response"><i class="bi bi-copy"></i></button>
-                                <button class="action-btn thumbs-up" data-bs-toggle="tooltip" data-bs-placement="top" title="Good response"><i class="bi bi-hand-thumbs-up"></i></button>
-                                <button class="action-btn thumbs-down" data-bs-toggle="tooltip" data-bs-placement="top" title="Bad response"><i class="bi bi-hand-thumbs-down"></i></button>
-                                <button class="action-btn regenerate" disabled="" style="cursor: not-allowed;" data-bs-toggle="tooltip" data-bs-placement="top" title="Regenerate response"><i class="bi bi-arrow-counterclockwise"></i></button>
+                                <button class="action-btn copy" data-bs-toggle="tooltip" data-bs-placement="top"
+                                    title="Copy response"><i class="bi bi-copy"></i></button>
+                                <button class="action-btn thumbs-up" data-bs-toggle="tooltip" data-bs-placement="top"
+                                    title="Good response"><i class="bi bi-hand-thumbs-up"></i></button>
+                                <button class="action-btn thumbs-down" data-bs-toggle="tooltip" data-bs-placement="top"
+                                    title="Bad response"><i class="bi bi-hand-thumbs-down"></i></button>
+                                <button class="action-btn regenerate" disabled="" style="cursor: not-allowed;"
+                                    data-bs-toggle="tooltip" data-bs-placement="top" title="Regenerate response"><i
+                                        class="bi bi-arrow-counterclockwise"></i></button>
                             </div>
                             <span class="model-name ms-auto">Auto</span>
                         </div>
                     </div>
                 </div>
                 <div class="examples-container">
-                    <button class="example-btn" data-query="What is the generic name of Sergel?">Generic name of Sergel?</button>
-                    <button class="example-btn" data-query="What are the indications for 3 Bion 100 mg Tablet?">Indications for 3 Bion 100 mg?</button>
-                    <button class="example-btn" data-query="Side effects of 3-C 200 mg Capsule?">Side effects of 3-C 200 mg?</button>
+                    <button class="example-btn" data-query="What is the generic name of Sergel?">Generic name of
+                        Sergel?</button>
+                    <button class="example-btn"
+                        data-query="What are the indications for 3 Bion 100 mg Tablet?">Indications for 3 Bion 100
+                        mg?</button>
+                    <button class="example-btn" data-query="Side effects of 3-C 200 mg Capsule?">Side effects of 3-C 200
+                        mg?</button>
                     <button class="example-btn" data-query="Generic name of 3 Bion?">Generic name of 3 Bion?</button>
-                    <button class="example-btn" data-query="Dosage for Cefixime Trihydrate?">Dosage for Cefixime?</button>
-                    <button class="example-btn" data-query="What are common drug interactions for Aspirin?">Drug interactions for Aspirin?</button>
-                    <button class="example-btn" data-query="Side effects of Paracetamol?">Side effects of Paracetamol?</button>
+                    <button class="example-btn" data-query="Dosage for Cefixime Trihydrate?">Dosage for
+                        Cefixime?</button>
+                    <button class="example-btn" data-query="What are common drug interactions for Aspirin?">Drug
+                        interactions for Aspirin?</button>
+                    <button class="example-btn" data-query="Side effects of Paracetamol?">Side effects of
+                        Paracetamol?</button>
                 </div>
+                {% else %}
+                <div class="d-flex justify-content-center align-items-center h-100">
+                    <div class="spinner-border text-success" role="status">
+                        <span class="visually-hidden">Loading chat...</span>
+                    </div>
+                </div>
+                {% endif %}
             </div>
             <div class="input-area">
                 <div class="input-wrapper">
@@ -1488,107 +1788,157 @@
                             <label class="form-check-label" for="dualResponseToggle">Dual Response</label>
                         </div>
                         <div class="dropdown model-select ms-3">
-                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-pill" type="button" id="modelDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-selected-model="auto">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-pill" type="button"
+                                id="modelDropdown" data-bs-toggle="dropdown" aria-expanded="false"
+                                data-selected-model="auto">
                                 <i class="bi bi-lock-fill me-1"></i> Auto
                             </button>
-                            <ul class="dropdown-menu dropdown-menu-model" aria-labelledby="modelDropdown" style="max-height: 360px; overflow-y: auto;">
+                            <ul class="dropdown-menu dropdown-menu-model" aria-labelledby="modelDropdown"
+                                style="max-height: 360px; overflow-y: auto;">
                                 <li>
-                                    <a class="dropdown-item active" href="#" data-value="auto" style="pointer-events: none;">
+                                    <a class="dropdown-item active" href="#" data-value="auto"
+                                        style="pointer-events: none;">
                                         <i class="bi bi-check2 me-1"></i> Auto
                                         <small class="d-block" style="opacity: 0.8;">Smart model fallback</small>
                                     </a>
                                 </li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li><h6 class="dropdown-header">Generation 3.x</h6></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <h6 class="dropdown-header">Generation 3.x</h6>
+                                </li>
                                 <li>
                                     <a class="dropdown-item disabled" href="#" data-value="gemini-3.5-flash">
                                         Gemini 3.5 Flash
-                                        {% if provider_status.gemini %}<small class="text-muted d-block">Latest &amp; fastest</small>{% else %}<small class="text-danger d-block">Not Available</small>{% endif %}
+                                        {% if provider_status.gemini %}<small class="text-muted d-block">Latest &amp;
+                                            fastest</small>{% else %}<small class="text-danger d-block">Not
+                                            Available</small>{% endif %}
                                     </a>
                                 </li>
                                 <li>
                                     <a class="dropdown-item disabled" href="#" data-value="gemini-3.1-pro">
                                         Gemini 3.1 Pro
-                                        {% if provider_status.gemini %}<small class="text-muted d-block">Deep reasoning</small>{% else %}<small class="text-danger d-block">Not Available</small>{% endif %}
+                                        {% if provider_status.gemini %}<small class="text-muted d-block">Deep
+                                            reasoning</small>{% else %}<small class="text-danger d-block">Not
+                                            Available</small>{% endif %}
                                     </a>
                                 </li>
                                 <li>
                                     <a class="dropdown-item disabled" href="#" data-value="gemini-3.1-flash-lite">
                                         Gemini 3.1 Flash Lite
-                                        {% if provider_status.gemini %}<small class="text-muted d-block">Lightweight &amp; efficient</small>{% else %}<small class="text-danger d-block">Not Available</small>{% endif %}
+                                        {% if provider_status.gemini %}<small class="text-muted d-block">Lightweight
+                                            &amp; efficient</small>{% else %}<small class="text-danger d-block">Not
+                                            Available</small>{% endif %}
                                     </a>
                                 </li>
                                 <li>
                                     <a class="dropdown-item disabled" href="#" data-value="gemini-3-flash">
                                         Gemini 3 Flash
-                                        {% if provider_status.gemini %}<small class="text-muted d-block">Fast general purpose</small>{% else %}<small class="text-danger d-block">Not Available</small>{% endif %}
+                                        {% if provider_status.gemini %}<small class="text-muted d-block">Fast general
+                                            purpose</small>{% else %}<small class="text-danger d-block">Not
+                                            Available</small>{% endif %}
                                     </a>
                                 </li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li><h6 class="dropdown-header">Generation 2.5</h6></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <h6 class="dropdown-header">Generation 2.5</h6>
+                                </li>
                                 <li>
                                     <a class="dropdown-item disabled" href="#" data-value="gemini-2.5-flash">
                                         Gemini 2.5 Flash
-                                        {% if provider_status.gemini %}<small class="text-muted d-block">Quick response</small>{% else %}<small class="text-danger d-block">Not Available</small>{% endif %}
+                                        {% if provider_status.gemini %}<small class="text-muted d-block">Quick
+                                            response</small>{% else %}<small class="text-danger d-block">Not
+                                            Available</small>{% endif %}
                                     </a>
                                 </li>
                                 <li>
                                     <a class="dropdown-item disabled" href="#" data-value="gemini-2.5-pro">
                                         Gemini 2.5 Pro
-                                        {% if provider_status.gemini %}<small class="text-muted d-block">Think hard</small>{% else %}<small class="text-danger d-block">Not Available</small>{% endif %}
+                                        {% if provider_status.gemini %}<small class="text-muted d-block">Think
+                                            hard</small>{% else %}<small class="text-danger d-block">Not
+                                            Available</small>{% endif %}
                                     </a>
                                 </li>
                                 <li>
                                     <a class="dropdown-item disabled" href="#" data-value="gemini-2.5-flash-lite">
                                         Gemini 2.5 Flash Lite
-                                        {% if provider_status.gemini %}<small class="text-muted d-block">Lightweight &amp; fast</small>{% else %}<small class="text-danger d-block">Not Available</small>{% endif %}
+                                        {% if provider_status.gemini %}<small class="text-muted d-block">Lightweight
+                                            &amp; fast</small>{% else %}<small class="text-danger d-block">Not
+                                            Available</small>{% endif %}
                                     </a>
                                 </li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li><h6 class="dropdown-header">Generation 2.0</h6></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <h6 class="dropdown-header">Generation 2.0</h6>
+                                </li>
                                 <li>
                                     <a class="dropdown-item disabled" href="#" data-value="gemini-2-flash">
                                         Gemini 2 Flash
-                                        {% if provider_status.gemini %}<small class="text-muted d-block">Stable &amp; reliable</small>{% else %}<small class="text-danger d-block">Not Available</small>{% endif %}
+                                        {% if provider_status.gemini %}<small class="text-muted d-block">Stable &amp;
+                                            reliable</small>{% else %}<small class="text-danger d-block">Not
+                                            Available</small>{% endif %}
                                     </a>
                                 </li>
                                 <li>
                                     <a class="dropdown-item disabled" href="#" data-value="gemini-2-flash-lite">
                                         Gemini 2 Flash Lite
-                                        {% if provider_status.gemini %}<small class="text-muted d-block">Minimal &amp; efficient</small>{% else %}<small class="text-danger d-block">Not Available</small>{% endif %}
+                                        {% if provider_status.gemini %}<small class="text-muted d-block">Minimal &amp;
+                                            efficient</small>{% else %}<small class="text-danger d-block">Not
+                                            Available</small>{% endif %}
                                     </a>
                                 </li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li><h6 class="dropdown-header">Groq</h6></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <h6 class="dropdown-header">Groq</h6>
+                                </li>
                                 <li>
                                     <a class="dropdown-item disabled" href="#" data-value="llama-3.3-70b-versatile">
                                         Llama 3.3 70B
-                                        {% if provider_status.groq %}<small class="text-muted d-block">Versatile</small>{% else %}<small class="text-danger d-block">Not Available</small>{% endif %}
+                                        {% if provider_status.groq %}<small
+                                            class="text-muted d-block">Versatile</small>{% else %}<small
+                                            class="text-danger d-block">Not Available</small>{% endif %}
                                     </a>
                                 </li>
                                 <li>
                                     <a class="dropdown-item disabled" href="#" data-value="qwen/qwen3-32b">
                                         Qwen 3 32B
-                                        {% if provider_status.groq %}<small class="text-muted d-block">Fast &amp; Accurate</small>{% else %}<small class="text-danger d-block">Not Available</small>{% endif %}
+                                        {% if provider_status.groq %}<small class="text-muted d-block">Fast &amp;
+                                            Accurate</small>{% else %}<small class="text-danger d-block">Not
+                                            Available</small>{% endif %}
                                     </a>
                                 </li>
                                 <li>
                                     <a class="dropdown-item disabled" href="#" data-value="llama-3.1-8b-instant">
                                         Llama 3.1 8B
-                                        {% if provider_status.groq %}<small class="text-muted d-block">Instant Response</small>{% else %}<small class="text-danger d-block">Not Available</small>{% endif %}
+                                        {% if provider_status.groq %}<small class="text-muted d-block">Instant
+                                            Response</small>{% else %}<small class="text-danger d-block">Not
+                                            Available</small>{% endif %}
                                     </a>
                                 </li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li><h6 class="dropdown-header">OpenRouter</h6></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <h6 class="dropdown-header">OpenRouter</h6>
+                                </li>
                                 <li>
                                     <a class="dropdown-item disabled" href="#" data-value="openrouter/free">
                                         OpenRouter Auto
-                                        {% if provider_status.openrouter %}<small class="text-muted d-block">Best free model</small>{% else %}<small class="text-danger d-block">Not Available</small>{% endif %}
+                                        {% if provider_status.openrouter %}<small class="text-muted d-block">Best free
+                                            model</small>{% else %}<small class="text-danger d-block">Not
+                                            Available</small>{% endif %}
                                     </a>
                                 </li>
                             </ul>
                         </div>
-                        
+
                         <div class="input-icons">
                             <span class="input-icon"><i class="bi bi-mic"></i></span>
                             <span class="input-icon"><i class="bi bi-image"></i></span>
@@ -1597,7 +1947,8 @@
                     </div>
                 </div>
             </div>
-            <div class="disclaimer"><i class="bi bi-exclamation-triangle"></i> MedRec can make mistakes. Check important info.</div>
+            <div class="disclaimer"><i class="bi bi-exclamation-triangle"></i> MedRec can make mistakes. Check important
+                info.</div>
         </div>
     </div>
 
@@ -1610,121 +1961,160 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                    <div class="settings-sidebar">
-                        <div class="settings-nav-item active" data-target="general">
-                            <i class="bi bi-gear"></i> General
+                        <div class="settings-sidebar">
+                            <div class="settings-nav-item active" data-target="general">
+                                <i class="bi bi-gear"></i> General
+                            </div>
+                            <div class="settings-nav-item" data-target="profile">
+                                <i class="bi bi-person"></i> Profile
+                            </div>
+                            <div class="settings-nav-item" data-target="security">
+                                <i class="bi bi-shield-lock"></i> Security
+                            </div>
+                            <div class="settings-nav-item" data-target="data">
+                                <i class="bi bi-database"></i> Data
+                            </div>
+                            <div class="settings-nav-item" data-target="about">
+                                <i class="bi bi-file-text"></i> About
+                            </div>
                         </div>
-                        <div class="settings-nav-item" data-target="profile">
-                            <i class="bi bi-person"></i> Profile
-                        </div>
-                        <div class="settings-nav-item" data-target="data">
-                            <i class="bi bi-database"></i> Data
-                        </div>
-                        <div class="settings-nav-item" data-target="about">
-                            <i class="bi bi-file-text"></i> About
+                        <div class="settings-content-area">
+                            <div id="general" class="settings-section active">
+                                <div class="mb-4">
+                                    <div class="setting-label">Theme</div>
+                                    <div class="theme-selector">
+                                        <div class="theme-card" data-theme="light">
+                                            <i class="bi bi-sun"></i>
+                                            <span>Light</span>
+                                        </div>
+                                        <div class="theme-card" data-theme="dark">
+                                            <i class="bi bi-moon-stars"></i>
+                                            <span>Dark</span>
+                                        </div>
+                                        <div class="theme-card active" data-theme="system">
+                                            <i class="bi bi-display"></i>
+                                            <span>System</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="setting-row">
+                                    <div class="setting-label">Language</div>
+                                    <select class="settings-select">
+                                        <option value="system" selected>System</option>
+                                        <option value="en">English</option>
+                                        <option value="bn">Bangla</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="profile" class="settings-section">
+                                <div class="setting-row">
+                                    <div class="setting-label">Name</div>
+                                    <div class="setting-value">{{ user.first_name }} {{ user.last_name }} {% if not user.first_name and not user.last_name %}{{ user.email }}{% endif %}</div>
+                                </div>
+                                <div class="setting-row">
+                                    <div class="setting-label">Email address</div>
+                                    <div class="setting-value">{{ user.email }}</div>
+                                </div>
+                                <div class="setting-row">
+                                    <div class="setting-label">Phone number</div>
+                                    <div class="setting-value">-</div>
+                                </div>
+                                <div class="setting-row">
+                                    <div class="setting-label">Log out of all devices</div>
+                                    <button class="btn btn-outline-danger-custom">Log out</button>
+                                </div>
+                                <div class="setting-row">
+                                    <div class="setting-label">Delete account</div>
+                                    <button class="btn btn-outline-danger-custom">Delete</button>
+                                </div>
+                            </div>
+
+                            <div id="security" class="settings-section">
+                                <div class="setting-row"
+                                    style="flex-direction: column; align-items: stretch; gap: 10px;">
+                                    <h6 class="mb-3">Change Password</h6>
+                                    <div class="alert alert-danger d-none" id="password-change-error"
+                                        style="font-size: 0.85rem; padding: 8px;"></div>
+                                    <div class="alert alert-success d-none" id="password-change-success"
+                                        style="font-size: 0.85rem; padding: 8px;"></div>
+                                    <div class="position-relative mb-2">
+                                        <input type="password" class="form-control settings-input" id="current_password"
+                                            placeholder="Current Password" style="padding-right: 40px;">
+                                        <i class="bi bi-eye-slash password-toggle"
+                                            style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-secondary);"></i>
+                                    </div>
+                                    <div class="position-relative mb-2">
+                                        <input type="password" class="form-control settings-input" id="new_password"
+                                            placeholder="New Password" style="padding-right: 40px;">
+                                        <i class="bi bi-eye-slash password-toggle"
+                                            style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-secondary);"></i>
+                                    </div>
+                                    <div class="position-relative mb-3">
+                                        <input type="password" class="form-control settings-input" id="confirm_password"
+                                            placeholder="Confirm New Password" style="padding-right: 40px;">
+                                        <i class="bi bi-eye-slash password-toggle"
+                                            style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-secondary);"></i>
+                                    </div>
+                                    <button class="btn btn-outline-custom" id="btn-change-password" style="padding: 8px; border-radius: 8px;">Update
+                                        Password</button>
+                                </div>
+                            </div>
+
+                            <div id="data" class="settings-section">
+                                <div class="setting-row">
+                                    <div>
+                                        <div class="setting-label">Improve the model for everyone</div>
+                                        <div class="setting-desc">Allow your content to be used to train our models and
+                                            improve our services. We secure your data privacy.</div>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" role="switch" checked>
+                                    </div>
+                                </div>
+                                <div class="setting-row">
+                                    <div class="setting-label">Shared links</div>
+                                    <button class="btn btn-outline-custom" id="manageSharedLinksBtn">Manage</button>
+                                </div>
+                                <div class="mt-3 pb-3 border-bottom border-secondary">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="setting-label">Export data</div>
+                                        <button class="btn btn-outline-custom"><i class="bi bi-download"></i>
+                                            Download</button>
+                                    </div>
+                                    <div class="export-box">
+                                        <div class="export-info">
+                                            Exported on 2026-02-07 20:33, expires on 2026-02-14 20:33. <a href="#"
+                                                class="export-link">Re-exporting</a> will update the download link.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="setting-row mt-3">
+                                    <div class="setting-label">Delete all chats</div>
+                                    <button class="btn btn-outline-danger-custom delete-all-chats-btn">Delete
+                                        all</button>
+                                </div>
+                            </div>
+
+                            <div id="about" class="settings-section">
+                                <div class="setting-row">
+                                    <div class="setting-label">Terms of Use</div>
+                                    <button class="btn btn-outline-custom">View</button>
+                                </div>
+                                <div class="setting-row">
+                                    <div class="setting-label">Privacy Policy</div>
+                                    <button class="btn btn-outline-custom">View</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="settings-content-area">
-                        <div id="general" class="settings-section active">
-                            <div class="mb-4">
-                                <div class="setting-label">Theme</div>
-                                <div class="theme-selector">
-                                    <div class="theme-card" data-theme="light">
-                                        <i class="bi bi-sun"></i>
-                                        <span>Light</span>
-                                    </div>
-                                    <div class="theme-card" data-theme="dark">
-                                        <i class="bi bi-moon-stars"></i>
-                                        <span>Dark</span>
-                                    </div>
-                                    <div class="theme-card active" data-theme="system">
-                                        <i class="bi bi-display"></i>
-                                        <span>System</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="setting-row">
-                                <div class="setting-label">Language</div>
-                                <select class="settings-select">
-                                    <option value="system" selected>System</option>
-                                    <option value="en">English</option>
-                                    <option value="bn">Bangla</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div id="profile" class="settings-section">
-                            <div class="setting-row">
-                                <div class="setting-label">Name</div>
-                                <div class="setting-value">{{ user.first_name }} {{ user.last_name }} {% if not user.first_name and not user.last_name %}{{ user.email }}{% endif %}</div>
-                            </div>
-                            <div class="setting-row">
-                                <div class="setting-label">Email address</div>
-                                <div class="setting-value">{{ user.email }}</div>
-                            </div>
-                            <div class="setting-row">
-                                <div class="setting-label">Phone number</div>
-                                <div class="setting-value">-</div>
-                            </div>
-                            <div class="setting-row">
-                                <div class="setting-label">Log out of all devices</div>
-                                <button class="btn btn-outline-danger-custom">Log out</button>
-                            </div>
-                            <div class="setting-row">
-                                <div class="setting-label">Delete account</div>
-                                <button class="btn btn-outline-danger-custom">Delete</button>
-                            </div>
-                        </div>
-
-                        <div id="data" class="settings-section">
-                            <div class="setting-row">
-                                <div>
-                                    <div class="setting-label">Improve the model for everyone</div>
-                                    <div class="setting-desc">Allow your content to be used to train our models and improve our services. We secure your data privacy.</div>
-                                </div>
-                                <div class="form-check form-switch">
-                                    <input class="form-check-input" type="checkbox" role="switch" checked>
-                                </div>
-                            </div>
-                            <div class="setting-row">
-                                <div class="setting-label">Shared links</div>
-                                <button class="btn btn-outline-custom" id="manageSharedLinksBtn">Manage</button>
-                            </div>
-                            <div class="mt-3 pb-3 border-bottom border-secondary">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <div class="setting-label">Export data</div>
-                                    <button class="btn btn-outline-custom"><i class="bi bi-download"></i> Download</button>
-                                </div>
-                                <div class="export-box">
-                                    <div class="export-info">
-                                        Exported on 2026-02-07 20:33, expires on 2026-02-14 20:33. <a href="#" class="export-link">Re-exporting</a> will update the download link.
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="setting-row mt-3">
-                                <div class="setting-label">Delete all chats</div>
-                                <button class="btn btn-outline-danger-custom delete-all-chats-btn">Delete all</button>
-                            </div>
-                        </div>
-
-                        <div id="about" class="settings-section">
-                            <div class="setting-row">
-                                <div class="setting-label">Terms of Use</div>
-                                <button class="btn btn-outline-custom">View</button>
-                            </div>
-                            <div class="setting-row">
-                                <div class="setting-label">Privacy Policy</div>
-                                <button class="btn btn-outline-custom">View</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
                 </div> <!-- End settingsMainView -->
                 <!-- Shared Links View -->
                 <div id="sharedLinksView" style="display: none;">
                     <div class="modal-header border-bottom-0 pb-2">
                         <h5 class="modal-title d-flex align-items-center" style="font-size: 1.1rem; font-weight: 600;">
-                            <button class="btn btn-link text-decoration-none p-0 me-3" id="backToSettingsBtn" style="color: var(--text-primary);"><i class="bi bi-chevron-left"></i></button>
+                            <button class="btn btn-link text-decoration-none p-0 me-3" id="backToSettingsBtn"
+                                style="color: var(--text-primary);"><i class="bi bi-chevron-left"></i></button>
                             Shared links
                         </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -1753,10 +2143,15 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body" style="padding: 24px;">
-                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 24px;">Anyone with the link can view the conversation you’ve shared. Please check for sensitive or private content. You can manage shared links anytime in Settings &gt; Data.</p>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 24px;">Anyone with the
+                            link can view the conversation you’ve shared. Please check for sensitive or private content.
+                            You can manage shared links anytime in Settings &gt; Data.</p>
                         <div class="d-flex justify-content-end gap-2">
-                            <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal" style="border-radius: 20px; padding: 6px 20px;">Cancel</button>
-                            <button type="button" class="btn" id="confirmCreateLinkBtn" style="background-color: var(--accent); color: #fff; border: none; border-radius: 20px; padding: 6px 20px;">Create link</button>
+                            <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal"
+                                style="border-radius: 20px; padding: 6px 20px;">Cancel</button>
+                            <button type="button" class="btn" id="confirmCreateLinkBtn"
+                                style="background-color: var(--accent); color: #fff; border: none; border-radius: 20px; padding: 6px 20px;">Create
+                                link</button>
                         </div>
                     </div>
                 </div>
@@ -1768,8 +2163,11 @@
                     </div>
                     <div class="modal-body" style="padding: 24px;">
                         <div class="input-group">
-                            <input type="text" class="form-control" id="shareLink" readonly style="background-color: var(--bg-secondary); border: 1px solid var(--border); color: var(--text-primary); font-size: 0.85rem;">
-                            <button class="btn" id="copyShareLink" style="background-color: var(--accent); color: #fff; border: none;"><i class="bi bi-clipboard me-1"></i>Copy</button>
+                            <input type="text" class="form-control" id="shareLink" readonly
+                                style="background-color: var(--bg-secondary); border: 1px solid var(--border); color: var(--text-primary); font-size: 0.85rem;">
+                            <button class="btn" id="copyShareLink"
+                                style="background-color: var(--accent); color: #fff; border: none;"><i
+                                    class="bi bi-clipboard me-1"></i>Copy</button>
                         </div>
                     </div>
                 </div>
@@ -1782,62 +2180,76 @@
         <div class="modal-dialog modal-dialog-centered modal-sm">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title"><i class="bi bi-exclamation-triangle me-2" style="color: var(--danger-color);"></i>Delete Chat</h5>
+                    <h5 class="modal-title"><i class="bi bi-exclamation-triangle me-2"
+                            style="color: var(--danger-color);"></i>Delete Chat</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body" style="padding: 24px;">
-                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Are you sure you want to delete this chat? This action cannot be undone.</p>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Are you sure you want to delete this
+                        chat? This action cannot be undone.</p>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn" id="confirmDeleteBtn" style="background-color: var(--danger-color); color: #fff; border: none; border-radius: 20px; padding: 6px 20px;">Delete</button>
+                    <button type="button" class="btn" id="confirmDeleteBtn"
+                        style="background-color: var(--danger-color); color: #fff; border: none; border-radius: 20px; padding: 6px 20px;">Delete</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Delete All Confirm Modal -->
-    <div class="modal fade app-modal" id="deleteAllConfirmModal" tabindex="-1" aria-hidden="true" style="z-index: 1300;">
+    <div class="modal fade app-modal" id="deleteAllConfirmModal" tabindex="-1" aria-hidden="true"
+        style="z-index: 1300;">
         <div class="modal-dialog modal-dialog-centered modal-sm">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title"><i class="bi bi-exclamation-triangle me-2" style="color: var(--danger-color);"></i>Delete All Chats</h5>
+                    <h5 class="modal-title"><i class="bi bi-exclamation-triangle me-2"
+                            style="color: var(--danger-color);"></i>Delete All Chats</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body" style="padding: 24px;">
-                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Are you sure you want to delete ALL chats? This action cannot be undone.</p>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Are you sure you want to delete ALL
+                        chats? This action cannot be undone.</p>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn" id="confirmDeleteAllBtn" style="background-color: var(--danger-color); color: #fff; border: none; border-radius: 20px; padding: 6px 20px;">Delete All</button>
+                    <button type="button" class="btn" id="confirmDeleteAllBtn"
+                        style="background-color: var(--danger-color); color: #fff; border: none; border-radius: 20px; padding: 6px 20px;">Delete
+                        All</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Delete Shared Link Confirm Modal -->
-    <div class="modal fade app-modal" id="deleteSharedLinkConfirmModal" tabindex="-1" aria-hidden="true" style="z-index: 1400;">
+    <div class="modal fade app-modal" id="deleteSharedLinkConfirmModal" tabindex="-1" aria-hidden="true"
+        style="z-index: 1400;">
         <div class="modal-dialog modal-dialog-centered modal-sm">
             <div class="modal-content">
                 <div class="modal-header" style="border-bottom: none;">
                     <h5 class="modal-title" style="font-weight: 600; font-size: 1.05rem;">Confirm deletion?</h5>
                 </div>
                 <div class="modal-body" style="padding: 0 24px 20px;">
-                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;">Once the link is deleted, no one can access the conversation through it.</p>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;">Once the link is deleted, no
+                        one can access the conversation through it.</p>
                 </div>
                 <div class="modal-footer" style="border-top: none; padding: 0 24px 20px; justify-content: flex-end;">
                     <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn" id="confirmDeleteSharedLinkBtn" style="background: transparent; color: var(--danger-color); border: 1px solid var(--danger-color); border-radius: 20px; padding: 6px 20px;">Delete</button>
+                    <button type="button" class="btn" id="confirmDeleteSharedLinkBtn"
+                        style="background: transparent; color: var(--danger-color); border: 1px solid var(--danger-color); border-radius: 20px; padding: 6px 20px;">Delete</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
-    <script src="{% static 'js/app.js' %}?v=7"></script>
+    <script src="{% static 'js/app.js' %}?v=12"></script>
     <script type="text/x-disabled">
         $(document).ready(function() {
             // NEW: Helper function to update bot message view (for nav/regen)
@@ -2387,7 +2799,74 @@
             $('#dualResponseToggle').change(function() {
                 dualEnabled = $(this).is(':checked');
             });
+
+            // Password Visibility Toggle
+            $('.password-toggle').click(function() {
+                const $input = $(this).siblings('input');
+                if ($input.attr('type') === 'password') {
+                    $input.attr('type', 'text');
+                    $(this).removeClass('bi-eye-slash').addClass('bi-eye');
+                } else {
+                    $input.attr('type', 'password');
+                    $(this).removeClass('bi-eye').addClass('bi-eye-slash');
+                }
+            });
+
+            // Password Change Handler
+            $('#btn-change-password').click(function() {
+                const currentPassword = $('#current_password').val();
+                const newPassword = $('#new_password').val();
+                const confirmPassword = $('#confirm_password').val();
+                const $error = $('#password-change-error');
+                const $success = $('#password-change-success');
+                const $btn = $(this);
+
+                $error.addClass('d-none');
+                $success.addClass('d-none');
+
+                if (!currentPassword || !newPassword || !confirmPassword) {
+                    $error.text('All fields are required.').removeClass('d-none');
+                    return;
+                }
+                if (newPassword !== confirmPassword) {
+                    $error.text('New passwords do not match.').removeClass('d-none');
+                    return;
+                }
+
+                $btn.prop('disabled', true).text('Updating...');
+
+                $.ajax({
+                    url: '/api/settings/change-password/',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        current_password: currentPassword,
+                        new_password: newPassword,
+                        confirm_password: confirmPassword
+                    }),
+                    headers: { 'X-CSRFToken': getCookie('csrftoken') },
+                    success: function(res) {
+                        $btn.prop('disabled', false).text('Update Password');
+                        if (res.status === 'ok') {
+                            $success.text('Password updated successfully.').removeClass('d-none');
+                            $('#current_password, #new_password, #confirm_password').val('');
+                            setTimeout(() => $success.addClass('d-none'), 3000);
+                        } else {
+                            $error.text(res.error || 'Failed to update password.').removeClass('d-none');
+                        }
+                    },
+                    error: function(xhr) {
+                        $btn.prop('disabled', false).text('Update Password');
+                        let errMsg = 'Failed to update password.';
+                        if (xhr.responseJSON && xhr.responseJSON.error) {
+                            errMsg = xhr.responseJSON.error;
+                        }
+                        $error.text(errMsg).removeClass('d-none');
+                    }
+                });
+            });
         });
     </script>
 </body>
+
 </html>
