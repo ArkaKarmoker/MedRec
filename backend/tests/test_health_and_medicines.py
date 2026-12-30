@@ -3,6 +3,18 @@ from httpx import AsyncClient
 
 
 @pytest.mark.asyncio
+async def test_root_redirects_to_frontend_and_head_ok(client: AsyncClient):
+    from app.core.config import get_settings
+
+    head_resp = await client.head("/")
+    assert head_resp.status_code == 200
+
+    get_resp = await client.get("/", follow_redirects=False)
+    assert get_resp.status_code == 302
+    assert get_resp.headers.get("location") == get_settings().frontend_url
+
+
+@pytest.mark.asyncio
 async def test_health_reports_full_medex_catalog(client: AsyncClient):
     resp = await client.get("/api/v1/health")
     assert resp.status_code == 200
@@ -66,31 +78,3 @@ async def test_generic_monograph_and_drug_interactions(client: AsyncClient):
     res = inter.json()
     assert len(res["resolved_medicines"]) == 2
     assert len(res["general_monograph_notes"]) == 2
-
-
-@pytest.mark.asyncio
-async def test_root_redirects_browsers_to_frontend_and_keeps_probes_200(client: AsyncClient):
-    from app.core.config import get_settings
-
-    frontend = get_settings().frontend_url.rstrip("/")
-
-    # Browser visiting legacy Render root URL -> 302 redirect to Vercel frontend
-    browser_resp = await client.get(
-        "/",
-        headers={"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"},
-        follow_redirects=False,
-    )
-    assert browser_resp.status_code == 302
-    assert browser_resp.headers["location"] == frontend
-
-    # Legacy Django v1 paths also redirect cleanly
-    legacy_resp = await client.get("/accounts/login/", follow_redirects=False)
-    assert legacy_resp.status_code == 302
-    assert legacy_resp.headers["location"] == f"{frontend}/login"
-
-    # Render / UptimeRobot HEAD & non-HTML probes stay 200 OK
-    head_resp = await client.head("/", follow_redirects=False)
-    assert head_resp.status_code == 200
-    api_resp = await client.get("/", headers={"Accept": "application/json"}, follow_redirects=False)
-    assert api_resp.status_code == 200
-    assert api_resp.json()["frontend"] == frontend

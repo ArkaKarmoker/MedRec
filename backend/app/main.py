@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.responses import RedirectResponse
 from sqlalchemy import select
 from starlette.middleware.base import BaseHTTPMiddleware
 
@@ -141,45 +141,16 @@ def create_app() -> FastAPI:
 
     app.include_router(api_router)
 
-    frontend_target = settings.frontend_url.rstrip("/")
-
     @app.head("/", include_in_schema=False)
     async def root_head() -> Response:
         return Response(status_code=200)
 
-    @app.get("/", response_model=None)
-    async def root(request: Request) -> Response:
-        # Redirect human browser visitors (e.g. from legacy CV links) to the Vercel frontend,
-        # while keeping Render/UptimeRobot non-HTML health probes returning 200 OK JSON.
-        accept = request.headers.get("accept", "").lower()
-        if "text/html" in accept and frontend_target:
-            return RedirectResponse(url=frontend_target, status_code=302)
-        return JSONResponse(
-            {
-                "service": settings.app_name,
-                "version": settings.app_version,
-                "docs": "/docs",
-                "frontend": frontend_target,
-            }
-        )
-
-    @app.get("/app", include_in_schema=False)
-    @app.get("/app/", include_in_schema=False)
-    @app.get("/chat", include_in_schema=False)
-    @app.get("/chat/", include_in_schema=False)
-    async def legacy_app_redirect() -> RedirectResponse:
-        return RedirectResponse(url=f"{frontend_target}/chat", status_code=302)
-
-    @app.get("/accounts/login", include_in_schema=False)
-    @app.get("/accounts/login/", include_in_schema=False)
-    @app.get("/login", include_in_schema=False)
-    async def legacy_login_redirect() -> RedirectResponse:
-        return RedirectResponse(url=f"{frontend_target}/login", status_code=302)
-
-    @app.get("/medicines", include_in_schema=False)
-    @app.get("/medicines/", include_in_schema=False)
-    async def legacy_medicines_redirect() -> RedirectResponse:
-        return RedirectResponse(url=f"{frontend_target}/medicines", status_code=302)
+    @app.get("/", include_in_schema=False)
+    async def root() -> Response:
+        target = settings.frontend_url.strip()
+        if target:
+            return RedirectResponse(url=target, status_code=302)
+        return Response(status_code=200)
 
     return app
 
