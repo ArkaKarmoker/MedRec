@@ -10,7 +10,8 @@
 
 **MedRec** is a full-stack AI medicine assistant and Bangladesh medicine directory backed by **25,481 products**, **1,950 generics**, and **288 manufacturers**. It combines a streaming LangGraph hybrid-RAG assistant with an interactive medicine directory, price comparison engine, drug interaction checker, and community half-star review system.
 
-**Live App:** [medrec.vercel.app](https://medrec.vercel.app) *(includes 1-click Demo Sandbox with auto-reset every 6h)* · **API Docs:** [medrec-bd.onrender.com/docs](https://medrec-bd.onrender.com/docs)
+- **Live App:** [medrec.vercel.app](https://medrec.vercel.app) *(1-click Demo Sandbox, auto-resets every 6h)*
+- **API Docs:** [medrec-bd.onrender.com/docs](https://medrec-bd.onrender.com/docs)
 
 ---
 
