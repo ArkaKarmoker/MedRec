@@ -1,5 +1,7 @@
 # MedRec
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-medrec.vercel.app-0F766E)](https://medrec.vercel.app)
+[![CI](https://github.com/ArkaKarmoker/MedRec/actions/workflows/ci.yml/badge.svg)](https://github.com/ArkaKarmoker/MedRec/actions/workflows/ci.yml)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![LangGraph](https://img.shields.io/badge/LangGraph-Agentic_RAG-1C3C3C)](https://www.langchain.com/langgraph)
@@ -7,6 +9,8 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 **MedRec** is a full-stack AI medicine assistant and Bangladesh medicine directory backed by **25,481 products**, **1,950 generics**, and **288 manufacturers**. It combines a streaming LangGraph hybrid-RAG assistant with an interactive medicine directory, price comparison engine, drug interaction checker, and community half-star review system.
+
+**Live App:** [medrec.vercel.app](https://medrec.vercel.app) *(includes 1-click Demo Sandbox with auto-reset every 6h)* · **API Docs:** [medrec-bd.onrender.com/docs](https://medrec-bd.onrender.com/docs)
 
 ---
 
@@ -16,7 +20,7 @@
 - **Generative UI & Branching Conversations:** Streams structured Medicine Cards, cheapest Bangladesh alternate tables, verified citations, clickable follow-ups, inline user message editing, and model-switch response regeneration.
 - **Medicine Directory & Community Reviews:** Searchable, URL-synced directory across 25,481 medicines with 29-field clinical monographs, server-side pagination, and authenticated 0.5-5.0 half-star reviews.
 - **Multimodal & Bilingual Support:** Prescription and medicine strip photo scanning (Gemini 2.5 Flash Vision), voice input (Groq Whisper `whisper-large-v3-turbo`), and auto-detected English, Bangla, and Banglish responses.
-- **Production Security & Observability:** Argon2id password hashing, HttpOnly JWT cookies with `token_version` logout-all revocation, Double-Submit CSRF protection, Redis rate limiting, Row Level Security (RLS) on Supabase, and Langfuse v5 tracing.
+- **Production Security, Anti-Abuse & Observability:** Argon2id password hashing, HttpOnly JWT cookies with `token_version` logout-all revocation, Double-Submit CSRF, proxy-aware Redis/in-memory rate limiting, per-user AI quotas, magic-bytes upload validation, curated Demo Sandbox with 6-hour auto-reset, Supabase RLS, and Langfuse v5 tracing.
 
 ---
 
