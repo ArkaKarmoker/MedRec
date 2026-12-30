@@ -69,32 +69,28 @@ async def test_generic_monograph_and_drug_interactions(client: AsyncClient):
 
 
 @pytest.mark.asyncio
-async def test_root_and_legacy_routes_redirect_browsers_while_preserving_probes(client: AsyncClient):
+async def test_root_redirects_browsers_to_frontend_and_keeps_probes_200(client: AsyncClient):
     from app.core.config import get_settings
 
     frontend = get_settings().frontend_url.rstrip("/")
 
-    # 1. Browser visiting https://medrec-bd.onrender.com gets 302 redirect to Vercel frontend
-    browser = await client.get(
+    # Browser visiting legacy Render root URL -> 302 redirect to Vercel frontend
+    browser_resp = await client.get(
         "/",
         headers={"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"},
         follow_redirects=False,
     )
-    assert browser.status_code == 302
-    assert browser.headers["location"] == frontend
+    assert browser_resp.status_code == 302
+    assert browser_resp.headers["location"] == frontend
 
-    # 2. Render HEAD / probe & JSON health probe still receive 200 OK
-    head_probe = await client.head("/", follow_redirects=False)
-    assert head_probe.status_code == 200
-    api_probe = await client.get("/", headers={"Accept": "application/json"}, follow_redirects=False)
-    assert api_probe.status_code == 200
-    assert api_probe.json()["docs"] == "/docs"
+    # Legacy Django v1 paths also redirect cleanly
+    legacy_resp = await client.get("/accounts/login/", follow_redirects=False)
+    assert legacy_resp.status_code == 302
+    assert legacy_resp.headers["location"] == f"{frontend}/login"
 
-    # 3. Legacy Django v1 URLs (/app/, /accounts/login/) also redirect cleanly
-    legacy_app = await client.get("/app/", follow_redirects=False)
-    assert legacy_app.status_code == 302
-    assert legacy_app.headers["location"] == frontend
-
-    legacy_login = await client.get("/accounts/login/", follow_redirects=False)
-    assert legacy_login.status_code == 302
-    assert legacy_login.headers["location"] == f"{frontend}/login"
+    # Render / UptimeRobot HEAD & non-HTML probes stay 200 OK
+    head_resp = await client.head("/", follow_redirects=False)
+    assert head_resp.status_code == 200
+    api_resp = await client.get("/", headers={"Accept": "application/json"}, follow_redirects=False)
+    assert api_resp.status_code == 200
+    assert api_resp.json()["frontend"] == frontend

@@ -141,40 +141,45 @@ def create_app() -> FastAPI:
 
     app.include_router(api_router)
 
-    frontend_base = settings.frontend_url.rstrip("/")
+    frontend_target = settings.frontend_url.rstrip("/")
 
-    @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+    @app.head("/", include_in_schema=False)
+    async def root_head() -> Response:
+        return Response(status_code=200)
+
+    @app.get("/", response_model=None)
     async def root(request: Request) -> Response:
-        # Keep Render HEAD / probes and API/JSON probes returning 200 OK
-        if request.method == "HEAD":
-            return Response(status_code=200)
-        accept = (request.headers.get("accept") or "").lower()
-        if "text/html" in accept and frontend_base:
-            return RedirectResponse(url=frontend_base, status_code=302)
+        # Redirect human browser visitors (e.g. from legacy CV links) to the Vercel frontend,
+        # while keeping Render/UptimeRobot non-HTML health probes returning 200 OK JSON.
+        accept = request.headers.get("accept", "").lower()
+        if "text/html" in accept and frontend_target:
+            return RedirectResponse(url=frontend_target, status_code=302)
         return JSONResponse(
             {
                 "service": settings.app_name,
                 "version": settings.app_version,
-                "frontend": frontend_base,
                 "docs": "/docs",
+                "frontend": frontend_target,
             }
         )
 
     @app.get("/app", include_in_schema=False)
-    @app.get("/app/{rest:path}", include_in_schema=False)
-    @app.get("/accounts/{rest:path}", include_in_schema=False)
-    async def redirect_legacy_v1_paths(rest: str = "") -> RedirectResponse:
-        """Redirect legacy Django v1 URLs (e.g. /app/, /accounts/login/) to the Vercel frontend."""
-        target = f"{frontend_base}/login" if "login" in rest.lower() else frontend_base
-        return RedirectResponse(url=target, status_code=302)
-
+    @app.get("/app/", include_in_schema=False)
     @app.get("/chat", include_in_schema=False)
+    @app.get("/chat/", include_in_schema=False)
+    async def legacy_app_redirect() -> RedirectResponse:
+        return RedirectResponse(url=f"{frontend_target}/chat", status_code=302)
+
+    @app.get("/accounts/login", include_in_schema=False)
+    @app.get("/accounts/login/", include_in_schema=False)
     @app.get("/login", include_in_schema=False)
-    @app.get("/register", include_in_schema=False)
+    async def legacy_login_redirect() -> RedirectResponse:
+        return RedirectResponse(url=f"{frontend_target}/login", status_code=302)
+
     @app.get("/medicines", include_in_schema=False)
-    async def redirect_frontend_routes(request: Request) -> RedirectResponse:
-        """Redirect direct browser hits to frontend routes on the backend host."""
-        return RedirectResponse(url=f"{frontend_base}{request.url.path}", status_code=302)
+    @app.get("/medicines/", include_in_schema=False)
+    async def legacy_medicines_redirect() -> RedirectResponse:
+        return RedirectResponse(url=f"{frontend_target}/medicines", status_code=302)
 
     return app
 
