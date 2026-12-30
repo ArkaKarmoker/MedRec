@@ -1,146 +1,151 @@
-# 💊 MedRec - AI-Powered Medicine Recommendation & Info Chatbot
+# MedRec
 
-![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
-![Django](https://img.shields.io/badge/django-5.2+-green.svg)
-![LlamaIndex](https://img.shields.io/badge/LlamaIndex-RAG-purple.svg)
-![Supabase](https://img.shields.io/badge/Supabase-pgvector-emerald.svg)
-![HuggingFace](https://img.shields.io/badge/HuggingFace-Inference%20API-yellow.svg)
-![Gemini](https://img.shields.io/badge/Google-Gemini%202.5-orange.svg)
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-Agentic_RAG-1C3C3C)](https://www.langchain.com/langgraph)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16_+_pgvector-4169E1?logo=postgresql&logoColor=white)](https://github.com/pgvector/pgvector)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-**MedRec** is an advanced, production-ready AI chatbot designed to provide instant, accurate, and reliable information about medicines. Built using a robust **Retrieval-Augmented Generation (RAG)** architecture, it leverages a massive dataset of medicine information, storing it in a high-performance vector database to deliver context-aware answers using Google's Gemini LLM.
-
-> **⚠️ Disclaimer:** MedRec is designed for informational and educational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.
+**MedRec** is a full-stack AI medicine assistant and Bangladesh medicine directory backed by **25,481 products**, **1,950 generics**, and **288 manufacturers**. It combines a streaming LangGraph hybrid-RAG assistant with an interactive medicine directory, price comparison engine, drug interaction checker, and community half-star review system.
 
 ---
 
-## ✨ Key Features
+## Core Features
 
-- **🧠 Advanced RAG Pipeline:** Combines the reasoning power of Gemini 2.5 with a highly structured medical database to prevent hallucination and ensure accurate responses.
-- **⚡ Serverless & Lightweight:** Completely relies on cloud APIs (Hugging Face & Gemini) for ML operations, drastically reducing memory footprint and deployment costs.
-- **☁️ Cloud Vector Storage:** Uses Supabase `pgvector` for lighting-fast semantic search across ~114,000+ medical data chunks.
-- **💬 Dual-Response System:** Provides answers strictly from the verified medical knowledge base alongside a generalized AI response.
-- **🔒 Secure User Sessions:** Built with a Custom Django Authentication Model. Uses email-based login (no usernames) and securely saves chat histories in a PostgreSQL database.
-- **⚙️ Dynamic Admin Control:** Switch between LLM Providers (Gemini, OpenRouter, Groq) dynamically via the Django Admin panel using predefined dropdown choices.
-- **🚀 Production Ready:** Fully configured with `gunicorn`, `whitenoise`, and deployment scripts for seamless hosting on platforms like Render or Railway.
+- **Agentic Hybrid RAG & Real-Time Streaming:** LangGraph workflow combining `pgvector` (`BAAI/bge-m3` 1024-dim `halfvec` HNSW), PostgreSQL `tsvector` full-text search, and `pg_trgm` fuzzy matching with automatic LLM failover (`Gemini -> Groq -> OpenRouter`).
+- **Generative UI & Branching Conversations:** Streams structured Medicine Cards, cheapest Bangladesh alternate tables, verified citations, clickable follow-ups, inline user message editing, and model-switch response regeneration.
+- **Medicine Directory & Community Reviews:** Searchable, URL-synced directory across 25,481 medicines with 29-field clinical monographs, server-side pagination, and authenticated 0.5-5.0 half-star reviews.
+- **Multimodal & Bilingual Support:** Prescription and medicine strip photo scanning (Gemini 2.5 Flash Vision), voice input (Groq Whisper `whisper-large-v3-turbo`), and auto-detected English, Bangla, and Banglish responses.
+- **Production Security & Observability:** Argon2id password hashing, HttpOnly JWT cookies with `token_version` logout-all revocation, Double-Submit CSRF protection, Redis rate limiting, Row Level Security (RLS) on Supabase, and Langfuse v5 tracing.
 
 ---
 
-## 🛠️ Tech Stack
+## Architecture
 
-- **Backend Framework:** Django 5.2
-- **LLM Orchestration:** LlamaIndex
-- **Generative AI:** Google Gemini (2.5 Flash / 2.5 Pro)
-- **Embedding Model:** Hugging Face Inference API (`BAAI/bge-small-en-v1.5`)
-- **Vector Database:** Supabase (`pgvector` via `vecs`)
-- **Relational Database:** Supabase PostgreSQL (via `dj-database-url`)
+```mermaid
+flowchart LR
+  UI["Next.js 16 Frontend (Streamdown, Radix UI)"] -->|HTTPS + SSE| API["FastAPI Async API (Auth, CSRF, Rate Limit)"]
+  API --> Agent["LangGraph Medical Agent (Planner, Tools, Guardrails)"]
+  Agent --> DB["PostgreSQL 16 / Supabase (pgvector halfvec, FTS, pg_trgm)"]
+  Agent --> Cache["Redis / Upstash (Cache, Rate Limits)"]
+  Agent --> LLM["LLM & Media (Gemini, Groq, OpenRouter, Cloudflare AI)"]
+  Agent -.-> Obs["Langfuse v5 (Tracing & Feedback)"]
+```
 
 ---
 
-## 📂 Project Structure
+## Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| **Frontend** | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Radix UI, Streamdown, Motion, `cmdk` |
+| **Backend** | FastAPI (Python 3.12+, `uv`), SQLAlchemy 2.0 (asyncpg), Alembic, LangGraph, Pydantic v2 |
+| **AI & Search** | Gemini 2.5 Flash (chat + vision), Groq (`gpt-oss-120b`, `whisper-large-v3-turbo`), OpenRouter, Cloudflare Workers AI (`@cf/baai/bge-m3`) |
+| **Data & Infra** | PostgreSQL 16 + `pgvector` (Supabase / Docker), Redis 7 (Upstash / Docker), Langfuse v5, Resend / SMTP |
+
+---
+
+## Project Structure
 
 ```text
 MedRec/
-├── accounts/               # Django app for user authentication
-├── app/                    # Main Django app handling chatbot and RAG logic
-│   ├── static/             # CSS, JS, and local FAISS vector indices
-│   └── views.py            # Chatbot API endpoints and LLM fallback logic
-├── data/                   # Directory for storing raw medicine CSV datasets
-├── MedRec/                 # Django project settings and root configurations
-├── templates/              # HTML templates (accounts and chatbot UI)
-├── .env                    # Environment variables (API keys, DB URLs)
-├── build.sh                # Deployment build script for Render
-├── manage.py               # Django command-line utility
-├── requirements.txt        # Python dependencies
-└── upload_to_supabase.py   # One-time script for ingesting data to Supabase
+├── backend/
+│   ├── alembic/                 # Database migrations
+│   ├── app/
+│   │   ├── api/v1/              # Auth, Chat (SSE), Sessions, Medicines, Reviews, Media
+│   │   ├── core/                # Config, DB pool, Redis, Security, Email, Langfuse
+│   │   ├── models/ & schemas/   # SQLAlchemy models & Pydantic contracts
+│   │   └── services/            # LangGraph agent, hybrid search, LLM router, vision, voice
+│   ├── scripts/                 # MedEx ingestion & BGE-M3 embedding generators
+│   └── tests/                   # Async pytest integration suite
+├── frontend/
+│   └── src/
+│       ├── app/                 # /chat, /medicines, /medicines/[id], /share/[id], auth
+│       ├── components/          # Chat UI, Directory, Modals, shadcn/Radix primitives
+│       └── lib/                 # API client, SSE parser, branch tree, auth context
+├── supabase/migrations/         # SQL migrations with RLS policies
+├── postman/openapi.json         # OpenAPI 3.1 contract snapshot
+└── docker-compose.yml           # Local PostgreSQL (pgvector) + Redis
 ```
 
 ---
 
-## ⚙️ Prerequisites
+## Quick Start
 
-Before you begin, ensure you have the following API keys and URLs ready:
-1. **Google AI API Key** (For Gemini LLM)
-2. **Hugging Face Access Token** (Fine-grained token with *Inference API* permissions)
-3. **Supabase Database URL** (PostgreSQL connection string with a valid password)
+### Prerequisites
+- Python 3.12+ with [`uv`](https://docs.astral.sh/uv/)
+- Node.js 20+
+- Docker (for local Postgres + Redis) or cloud Supabase + Upstash credentials
+
+### 1. Configure Environment Variables
+```bash
+cp .env.example backend/.env
+cp frontend/.env.example frontend/.env.local
+```
+Fill in at least one LLM key (`GEMINI_API_KEY`, `GROQ_API_KEY`, or `OPENROUTER_API_KEY`), a random 64-char `JWT_SECRET_KEY`, and your Cloudflare Workers AI credentials for `bge-m3` embeddings.
+
+### 2. Start Local Postgres & Redis (Skip if using Supabase + Upstash)
+```bash
+docker compose up -d
+```
+
+### 3. Run Backend Migrations, Ingest Data & Start API
+```bash
+cd backend
+uv sync --python 3.12
+uv run alembic upgrade head
+
+# Ingest medicine dataset & generate 1024-dim BGE-M3 embeddings
+uv run python scripts/ingest_medex.py
+uv run python scripts/embed_cloudflare_bge_m3.py
+
+# Start FastAPI on http://127.0.0.1:8001
+uv run uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload
+```
+Interactive OpenAPI docs: `http://127.0.0.1:8001/docs`
+
+### 4. Start Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Open `http://localhost:3001`.
 
 ---
 
-## 🚀 Installation & Local Setup
+## Cloud Production Setup (Supabase + Upstash)
 
-### 1. Clone the repository
-```bash
-git clone https://github.com/ArkaKarmoker/MedRec.git
-cd MedRec
-```
-
-### 2. Create a Virtual Environment
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows use: .\venv\Scripts\activate
-```
-
-### 3. Install Dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Configure Environment Variables
-Create a `.env` file in the root directory and add your credentials:
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-HF_TOKEN=your_huggingface_fine_grained_token_here
-SUPABASE_DB_URL=postgresql://postgres.xxx:yourpassword@aws-xxx.pooler.supabase.com:5432/postgres
-SECRET_KEY=your_django_secret_key_here
-DEBUG=True
-```
-
-### 5. Run Database Migrations
-Since Django is connected to Supabase PostgreSQL, this will create the necessary auth and session tables in the cloud.
-```bash
-python manage.py migrate
-```
-
-### 6. Start the Server
-```bash
-python manage.py runserver
-```
-Visit `http://127.0.0.1:8000/` in your browser.
-
----
-
-## 📊 Dataset Ingestion (One-time Setup)
-
-If you have a new CSV dataset of medicines and need to upload it to Supabase for the very first time:
-
-1. Place your CSV file in the `data/` folder.
-2. Update the file path in `upload_to_supabase.py`.
-3. Run the ingestion script (This will take some time depending on dataset size):
-```bash
-python upload_to_supabase.py
-```
-*Note: This script generates embeddings locally via `SentenceTransformers` and saves them to both Supabase and a local FAISS index (as backup).*
-
----
-
-## 🌍 Deployment (Render.com)
-
-This project is fully optimized for free-tier deployments on [Render](https://render.com/).
-
-1. Create a **New Web Service** and connect this GitHub repository.
-2. Set the **Build Command** to:
-   ```bash
-   ./build.sh
+1. Apply both SQL migrations in `supabase/migrations/` (enables `pgvector`, HNSW indexes, and RLS policies on all `public.*` tables).
+2. Update `backend/.env` for production:
+   ```env
+   APP_ENV=production
+   DATABASE_URL=postgresql+asyncpg://postgres.YOUR_REF:YOUR_PASSWORD@aws-0-REGION.pooler.supabase.com:6543/postgres
+   DATABASE_USE_PGBOUNCER=true
+   REDIS_URL=rediss://default:YOUR_UPSTASH_TOKEN@your-db.upstash.io:6379
+   COOKIE_SECURE=true
    ```
-3. Set the **Start Command** to:
-   ```bash
-   gunicorn MedRec.wsgi:application
-   ```
-4. Add all environment variables from your `.env` file into Render's **Environment Variables** dashboard (Set `DEBUG` to `False`).
-5. Click **Deploy**.
+3. Run `uv run python scripts/ingest_medex.py` followed by `uv run python scripts/embed_cloudflare_bge_m3.py` once against your cloud database.
 
 ---
 
-<p align="center">
-  <b>&copy; 2026 Arka Karmoker. All rights reserved.</b>
-</p>
+## Testing & Verification
 
+```bash
+# Backend lint & async integration tests
+cd backend
+uv run ruff check app scripts tests
+uv run pytest -q
+
+# Frontend typecheck, unit tests & production build
+cd frontend
+npm run typecheck
+npm run test
+npm run build
+```
+
+---
+
+## Disclaimer
+
+MedRec is an independent educational AI platform and is **not affiliated with, endorsed by, or officially connected to MedEx Bangladesh**. All medicine listings, prices, and clinical monographs are provided for informational reference only. MedRec does not diagnose medical conditions or prescribe medication. Always consult a registered doctor or licensed pharmacist before starting, changing, or stopping any medicine.
